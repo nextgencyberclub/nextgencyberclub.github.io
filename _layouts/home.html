@@ -8,18 +8,133 @@ layout: default
     <div class="container home-hero-copy has-text-centered">
       <h1 class="title has-text-white">{{ site.title }}</h1>
       <p class="subtitle has-text-white mt-5">{{ site.description }}</p>
-      <div class="buttons is-centered mt-6 home-hero-actions">
-        <a href="{{ '/events/' | relative_url }}" class="button is-gold is-medium">
-          View Events
-        </a>
-        <a href="{{ '/contact/' | relative_url }}" class="button is-outlined is-white is-medium">
-          Get Involved
-        </a>
-      </div>
+<div class="buttons is-centered mt-6 home-hero-actions">
+  <a href="#programs" class="button is-gold is-medium">
+    Explore Programs
+  </a>
+  <a href="{{ '/contact/' | relative_url }}" class="button is-outlined is-white is-medium">
+    Get Involved
+  </a>
+</div>
+    </div>
+  </div>
+</section>
+<!-- Who We Are -->
+<section class="section">
+  <div class="container">
+    <div class="has-text-centered reveal">
+      <h2 class="title is-3 section-heading">
+        Who We Are
+      </h2>
+
+      <p class="is-size-5 mt-4"
+         style="max-width: 850px; margin-left: auto; margin-right: auto;">
+        NextGen Cyber Club is a student-led cybersecurity
+        community dedicated to empowering young people
+        through hands-on education, national competitions,
+        professional conversations, and community service.
+        We bring together students who share a passion
+        for technology, security, and making the digital
+        world safer.
+      </p>
+
+      <a href="{{ '/about/' | relative_url }}"
+         class="button is-link is-outlined mt-5">
+        Learn More About Us
+      </a>
     </div>
   </div>
 </section>
 
+<!-- What We Do -->
+<section class="section section-alt" id="programs">
+  <div class="container">
+
+    <div class="home-section-header mb-6 reveal">
+      <h2 class="title is-3 section-heading">
+        What We Do
+      </h2>
+    </div>
+
+    <div class="columns is-multiline">
+
+      <!-- Competitions -->
+      <div class="column is-6-tablet is-3-desktop">
+        <div class="card ngcc-program-card">
+          <div class="card-content has-text-centered">
+            <span class="icon is-large ngcc-program-icon">
+              <i class="fas fa-trophy fa-2x"></i>
+            </span>
+            <h3 class="title is-5 mt-4">
+              Competitions
+            </h3>
+            <p>
+              Develop practical cybersecurity skills
+              through CyberPatriot and other
+              cybersecurity competitions.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fireside Chats -->
+      <div class="column is-6-tablet is-3-desktop">
+        <div class="card ngcc-program-card">
+          <div class="card-content has-text-centered">
+            <span class="icon is-large ngcc-program-icon">
+              <i class="fas fa-microphone fa-2x"></i>
+            </span>
+            <h3 class="title is-5 mt-4">
+              Fireside Chats
+            </h3>
+            <p>
+              Engage in conversations with cybersecurity
+              professionals, researchers, and policymakers.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Education -->
+      <div class="column is-6-tablet is-3-desktop">
+        <div class="card ngcc-program-card">
+          <div class="card-content has-text-centered">
+            <span class="icon is-large ngcc-program-icon">
+              <i class="fas fa-graduation-cap fa-2x"></i>
+            </span>
+            <h3 class="title is-5 mt-4">
+              Education
+            </h3>
+            <p>
+              Learn through cybersecurity summer camps,
+              technical workshops, and hands-on activities.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Community Outreach -->
+      <div class="column is-6-tablet is-3-desktop">
+        <div class="card ngcc-program-card">
+          <div class="card-content has-text-centered">
+            <span class="icon is-large ngcc-program-icon">
+              <i class="fas fa-hands-helping fa-2x"></i>
+            </span>
+            <h3 class="title is-5 mt-4">
+              Community Outreach
+            </h3>
+            <p>
+              Promote cybersecurity awareness and help
+              our communities stay safe in an increasingly
+              digital world.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
 <!-- Upcoming events -->
 {% if site.data.upcoming-events.size > 0 %}
 <section class="section">
@@ -97,7 +212,7 @@ layout: default
 <section class="section section-alt">
   <div class="container">
     <div class="home-section-header mb-6 reveal">
-      <h2 class="title is-3 section-heading">Latest Posts</h2>
+      <h2 class="title is-3 section-heading">Latest Blog Posts</h2>
     </div>
     <div class="columns is-multiline is-centered">
       {% for post in recent_posts %}
@@ -105,7 +220,7 @@ layout: default
       {% endfor %}
     </div>
     <div class="has-text-centered mt-5 reveal">
-      <a href="{{ '/blog/' | relative_url }}" class="button is-link is-outlined">&raquo; All Posts</a>
+      <a href="{{ '/blog/' | relative_url }}" class="button is-link is-outlined">&raquo; View All Blog Posts</a>
     </div>
   </div>
 </section>
