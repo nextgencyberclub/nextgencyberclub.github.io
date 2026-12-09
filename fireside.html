@@ -1,0 +1,99 @@
+---
+layout: default
+title: Fireside Chats
+subtitle: Conversations shaping the future of cybersecurity
+permalink: /fireside/
+---
+
+{% include hero.html %}
+
+<!-- About the Series -->
+<section class="section">
+  <div class="container">
+    <div class="has-text-centered reveal">
+
+      <h2 class="title is-3 section-heading">
+        About the Series
+      </h2>
+
+      <p class="fireside-intro is-size-5">
+        NGCC Fireside Chats brings together cybersecurity
+        professionals, researchers, and policymakers for
+        meaningful conversations about emerging technologies,
+        cybersecurity challenges, and the future of digital security.
+      </p>
+
+      <p class="fireside-intro mt-4">
+        Through these conversations, we aim to inspire the next
+        generation of cybersecurity leaders, bridge the gap
+        between students and experts, and make cybersecurity
+        knowledge accessible to our community.
+      </p>
+
+    </div>
+  </div>
+</section>
+
+<!-- All Episodes -->
+{% assign episodes = site.fireside | sort: "date" | reverse %}
+
+<section class="section section-alt" id="episodes">
+  <div class="container">
+
+    <div class="home-section-header mb-6 reveal">
+      <h2 class="title is-3 section-heading">
+        Fireside Conversations
+      </h2>
+      <p class="has-text-grey">
+        Explore our conversations with experts across
+        industry, academia, and public policy.
+      </p>
+    </div>
+
+    {% if episodes.size > 0 %}
+
+    <div class="columns is-multiline">
+      {% for episode in episodes %}
+        {% include fireside-card.html episode=episode %}
+      {% endfor %}
+    </div>
+
+    {% else %}
+
+    <div class="has-text-centered py-6">
+      <span class="icon is-large">
+        <i class="fas fa-microphone fa-2x"></i>
+      </span>
+      <p class="title is-5 mt-4">
+        Conversations Coming Soon
+      </p>
+      <p class="has-text-grey">
+        Stay tuned for our upcoming Fireside Chats.
+      </p>
+    </div>
+
+    {% endif %}
+
+  </div>
+</section>
+
+<!-- Join the Conversation -->
+<section class="section fireside-cta">
+  <div class="container has-text-centered">
+
+    <h2 class="title is-3 has-text-white">
+      Join the Conversation
+    </h2>
+
+    <p class="has-text-white mb-5">
+      Interested in becoming a guest speaker,
+      recommending a topic, or collaborating with NGCC?
+    </p>
+
+    <a href="{{ '/contact/' | relative_url }}"
+       class="button is-gold is-medium">
+      Contact Us
+    </a>
+
+  </div>
+</section>
