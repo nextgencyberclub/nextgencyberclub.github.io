@@ -27,6 +27,8 @@ nav_links:
     url: /about/
   - title: Executive Board
     url: /executive-board/
+  - title: Fireside Chats
+    url: /fireside/
   - title: Events
     url: /events/
   - title: Blog
@@ -75,17 +77,30 @@ kramdown:
   input: GFM
   auto_ids: true
 
+# Collections
+collections:
+  fireside:
+    output: true
+    permalink: /fireside/:name/
+    
 # Default front matter
 defaults:
+  - scope:
+      path: ""
+    values:
+      layout: "page"
+
   - scope:
       path: ""
       type: "posts"
     values:
       layout: "post"
+
   - scope:
       path: ""
+      type: "fireside"
     values:
-      layout: "page"
+      layout: "fireside-episode"
 
 # Plugins
 plugins:
