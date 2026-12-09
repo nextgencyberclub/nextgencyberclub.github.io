@@ -892,3 +892,38 @@ a.has-text-link:hover {
 .reveal-delay-1 { transition-delay: 0.1s; }
 .reveal-delay-2 { transition-delay: 0.2s; }
 .reveal-delay-3 { transition-delay: 0.3s; }
+
+/* =========================================
+   NGCC Navbar Branding
+   ========================================= */
+
+.navbar .ngcc-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.navbar .ngcc-brand img.ngcc-logo {
+  height: 56px;
+  max-height: none;
+  width: auto;
+  object-fit: contain;
+}
+
+.ngcc-brand-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  white-space: nowrap;
+}
+
+/* Mobile navigation */
+@media screen and (max-width: 1023px) {
+  .navbar .ngcc-brand img.ngcc-logo {
+    height: 40px;
+  }
+
+  .ngcc-brand-name {
+    font-size: 0.95rem;
+  }
+}
