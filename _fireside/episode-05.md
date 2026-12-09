@@ -6,7 +6,7 @@ date: 2026-12-05
 category: "Academia"
 speakers: "Professor Yuan Tian"
 affiliation: "Associate Professor, University of California, Los Angeles (UCLA)"
-poster: /assets/img/fireside/episode-05.jpg
+poster: /assets/img/fireside/episode-05.jpeg
 youtube_id: "E2vhTK9ABSM"
 description: >-
   Exploring emerging cybersecurity challenges,
