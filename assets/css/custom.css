@@ -900,30 +900,36 @@ a.has-text-link:hover {
 .navbar .ngcc-brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+  padding: 4px 12px;
 }
 
 .navbar .ngcc-brand img.ngcc-logo {
-  height: 56px;
-  max-height: none;
+  height: 56px !important;
+  max-height: none !important;
   width: auto;
   object-fit: contain;
+  flex-shrink: 0;
 }
 
-.ngcc-brand-name {
-  font-size: 1.1rem;
+.navbar .ngcc-brand-name {
+  font-size: 1.125rem;
   font-weight: 700;
   color: var(--color-primary);
   white-space: nowrap;
 }
 
+.navbar .ngcc-brand::after {
+  display: none;
+}
+
 /* Mobile navigation */
 @media screen and (max-width: 1023px) {
   .navbar .ngcc-brand img.ngcc-logo {
-    height: 40px;
+    height: 48px !important;
   }
 
-  .ngcc-brand-name {
-    font-size: 0.95rem;
+  .navbar .ngcc-brand-name {
+    font-size: 1rem;
   }
 }
