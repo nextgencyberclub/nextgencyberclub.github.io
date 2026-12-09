@@ -933,3 +933,50 @@ a.has-text-link:hover {
     font-size: 1rem;
   }
 }
+
+
+/* =========================================
+   NGCC Homepage Program Cards
+   ========================================= */
+
+.ngcc-program-card {
+  height: 100%;
+  border-radius: var(--radius);
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 15px rgba(15, 23, 42, 0.06);
+  transition: transform var(--transition),
+              box-shadow var(--transition);
+}
+
+.ngcc-program-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+}
+
+.ngcc-program-card .card-content {
+  padding: 2rem 1.25rem;
+}
+
+.ngcc-program-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #0284C7;
+  width: 64px;
+  height: 64px;
+  background: #e0f2fe;
+  border-radius: 50%;
+}
+
+.ngcc-program-card h3 {
+  color: var(--color-primary);
+}
+
+.ngcc-program-card p {
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+#programs {
+  scroll-margin-top: 85px;
+}
