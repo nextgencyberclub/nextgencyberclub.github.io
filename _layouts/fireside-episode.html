@@ -1,0 +1,226 @@
+---
+layout: default
+---
+
+<!-- Episode Hero -->
+<section class="hero page-hero is-medium">
+  <div class="hero-body">
+    <div class="container has-text-centered">
+
+      <p class="fireside-episode-kicker mb-4">
+        NGCC FIRESIDE CHATS
+        {% if page.episode %}
+          &middot; EPISODE {{ page.episode }}
+        {% endif %}
+      </p>
+
+      <h1 class="title is-2 has-text-white">
+        {{ page.title }}
+      </h1>
+
+      {% if page.subtitle %}
+      <p class="subtitle is-5 has-text-white">
+        {{ page.subtitle }}
+      </p>
+      {% endif %}
+
+      {% if page.date %}
+      <p class="has-text-white mt-4">
+        {{ page.date | date: "%B %d, %Y" }}
+      </p>
+      {% endif %}
+
+    </div>
+  </div>
+</section>
+
+<!-- Episode Information -->
+<section class="section">
+  <div class="container fireside-episode-container">
+
+    <a href="{{ '/fireside/' | relative_url }}"
+       class="fireside-back-link">
+      <i class="fas fa-arrow-left"></i>
+      All Fireside Chats
+    </a>
+
+    <div class="columns is-variable is-6 mt-5">
+
+      <!-- Poster -->
+      {% if page.poster %}
+      <div class="column is-5">
+
+        <button type="button"
+                class="fireside-poster-button"
+                id="openPoster"
+                aria-label="Enlarge episode poster">
+          <img src="{{ page.poster | relative_url }}"
+               alt="{{ page.title | escape }}">
+        </button>
+
+        <p class="has-text-centered has-text-grey is-size-7 mt-2">
+          <i class="fas fa-search-plus"></i>
+          Click poster to enlarge
+        </p>
+
+      </div>
+      {% endif %}
+
+      <!-- Episode Details -->
+      <div class="column">
+
+        {% if page.category %}
+        <span class="tag fireside-category mb-4">
+          {{ page.category }}
+        </span>
+        {% endif %}
+
+        <h2 class="title is-3">
+          About the Conversation
+        </h2>
+
+        {% if page.description %}
+        <p class="fireside-episode-description mb-5">
+          {{ page.description }}
+        </p>
+        {% endif %}
+
+        {% if page.speakers %}
+        <h3 class="title is-5 mb-2">
+          Guest Speakers
+        </h3>
+
+        <p class="fireside-speakers">
+          {{ page.speakers }}
+        </p>
+        {% endif %}
+
+        {% if page.affiliation %}
+        <p class="fireside-affiliation mb-5">
+          {{ page.affiliation }}
+        </p>
+        {% endif %}
+
+        {% if page.youtube_id %}
+        <a href="#recording"
+           class="button is-gold mt-4">
+          <span class="icon">
+            <i class="fas fa-play"></i>
+          </span>
+          <span>Watch Conversation</span>
+        </a>
+        {% endif %}
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- YouTube Recording -->
+{% if page.youtube_id %}
+<section class="section section-alt" id="recording">
+  <div class="container fireside-episode-container">
+
+    <div class="home-section-header mb-6">
+      <h2 class="title is-3 section-heading">
+        Watch the Conversation
+      </h2>
+    </div>
+
+    <div class="fireside-video">
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/{{ page.youtube_id }}"
+        title="{{ page.title | escape }}"
+        loading="lazy"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen>
+      </iframe>
+    </div>
+
+    <div class="has-text-centered mt-5">
+      <a href="https://www.youtube.com/watch?v={{ page.youtube_id }}"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="button is-link is-outlined">
+        <span class="icon">
+          <i class="fab fa-youtube"></i>
+        </span>
+        <span>Watch on YouTube</span>
+      </a>
+    </div>
+
+  </div>
+</section>
+{% endif %}
+
+<!-- Additional Episode Content -->
+{% assign episode_content = content | strip %}
+{% if episode_content != "" %}
+<section class="section">
+  <div class="container fireside-episode-container">
+    <div class="content fireside-episode-content">
+      {{ content }}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- Poster Enlargement Modal -->
+{% if page.poster %}
+<dialog id="posterModal"
+        class="fireside-modal"
+        aria-label="Full-size episode poster">
+
+  <button type="button"
+          id="closePoster"
+          class="fireside-modal-close"
+          aria-label="Close poster">
+    &times;
+  </button>
+
+  <img src="{{ page.poster | relative_url }}"
+       alt="{{ page.title | escape }}">
+
+</dialog>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const modal = document.getElementById('posterModal');
+  const openButton = document.getElementById('openPoster');
+  const closeButton = document.getElementById('closePoster');
+
+  if (!modal || !openButton || !closeButton) return;
+
+  openButton.addEventListener('click', function () {
+    modal.showModal();
+  });
+
+  closeButton.addEventListener('click', function () {
+    modal.close();
+  });
+
+  modal.addEventListener('click', function (event) {
+    if (event.target === modal) {
+      modal.close();
+    }
+  });
+});
+</script>
+{% endif %}
+
+<!-- Back to All Episodes -->
+<section class="section section-alt">
+  <div class="container has-text-centered">
+
+    <h2 class="title is-4">
+      Explore More Conversations
+    </h2>
+
+    <a href="{{ '/fireside/' | relative_url }}"
+       class="button is-link is-outlined">
+      View All Fireside Chats
+    </a>
+
+  </div>
+</section>
