@@ -2,7 +2,7 @@
 layout: fireside-episode
 title: "Deepfakes in the Age of AI: Challenges and Countermeasures"
 episode: "04"
-date: 2026-11-26
+date: 2026-11-08
 category: "Industry"
 speakers: "Suresh Krishna and Sneha Rangari"
 affiliation: "Senior Cybersecurity Engineers, Visa Inc."
