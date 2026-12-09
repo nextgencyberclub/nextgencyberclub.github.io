@@ -1080,3 +1080,159 @@ a.has-text-link:hover {
 #episodes {
   scroll-margin-top: 85px;
 }
+
+
+/* =========================================
+   NGCC Fireside Chats Individual Episodes
+   ========================================= */
+
+.fireside-episode-kicker {
+  color: var(--color-accent);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.fireside-episode-container {
+  max-width: 1000px !important;
+}
+
+.fireside-back-link {
+  color: var(--color-primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.fireside-back-link:hover {
+  color: #0284c7;
+}
+
+.fireside-category {
+  background-color: #e0f2fe;
+  color: #0369a1;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
+}
+
+.fireside-episode-description {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: #475569;
+}
+
+.fireside-poster-button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.fireside-poster-button img {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius);
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.12);
+  transition: transform var(--transition);
+}
+
+.fireside-poster-button:hover img {
+  transform: scale(1.02);
+}
+
+/* Responsive YouTube player */
+
+.fireside-video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #020617;
+  border-radius: var(--radius);
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.12);
+}
+
+.fireside-video iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+#recording {
+  scroll-margin-top: 85px;
+}
+
+/* Episode article content */
+
+.fireside-episode-content {
+  font-size: 1.05rem;
+  line-height: 1.85;
+}
+
+.fireside-episode-content h2,
+.fireside-episode-content h3 {
+  color: var(--color-primary);
+}
+
+/* Poster enlargement modal */
+
+.fireside-modal {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  overflow: visible;
+  max-width: 90vw;
+  max-height: 90vh;
+}
+
+.fireside-modal::backdrop {
+  background: rgba(2, 6, 23, 0.9);
+}
+
+.fireside-modal img {
+  display: block;
+  max-width: 90vw;
+  max-height: 85vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.fireside-modal-close {
+  position: absolute;
+  top: -16px;
+  right: -16px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Mobile episode layout */
+
+@media screen and (max-width: 768px) {
+  .fireside-episode-description {
+    font-size: 1rem;
+  }
+
+  .fireside-modal img {
+    max-width: 85vw;
+    max-height: 80vh;
+  }
+
+  .fireside-episode-kicker {
+    font-size: 0.75rem;
+  }
+}
