@@ -1,0 +1,94 @@
+{% assign episode = include.episode %}
+
+<div class="column is-6-tablet is-4-desktop">
+
+  <article class="card fireside-card">
+
+    <!-- Episode Poster -->
+    {% if episode.poster %}
+    <div class="card-image fireside-poster">
+      <a href="{{ episode.url | relative_url }}">
+        <img src="{{ episode.poster | relative_url }}"
+             alt="{{ episode.title | escape }}"
+             loading="lazy">
+      </a>
+    </div>
+    {% endif %}
+
+    <div class="card-content">
+
+      <!-- Episode Number and Category -->
+      <p class="card-kicker mb-3">
+        {% if episode.episode %}
+          Episode {{ episode.episode }}
+        {% endif %}
+
+        {% if episode.category %}
+          &middot; {{ episode.category }}
+        {% endif %}
+      </p>
+
+      <!-- Title -->
+      <h3 class="title is-5 fireside-card-title">
+        <a href="{{ episode.url | relative_url }}">
+          {{ episode.title }}
+        </a>
+      </h3>
+
+      <!-- Speakers -->
+      {% if episode.speakers %}
+      <p class="fireside-speakers">
+        {{ episode.speakers }}
+      </p>
+      {% endif %}
+
+      <!-- Affiliation -->
+      {% if episode.affiliation %}
+      <p class="fireside-affiliation">
+        {{ episode.affiliation }}
+      </p>
+      {% endif %}
+
+      <!-- Date -->
+      {% if episode.date %}
+      <p class="fireside-date mt-3">
+        <span class="icon">
+          <i class="fas fa-calendar-alt"></i>
+        </span>
+        {{ episode.date | date: "%B %d, %Y" }}
+      </p>
+      {% endif %}
+
+      <!-- Summary -->
+      {% if episode.description %}
+      <p class="fireside-summary mt-4">
+        {{ episode.description }}
+      </p>
+      {% endif %}
+
+    </div>
+
+    <footer class="card-footer">
+
+      <a href="{{ episode.url | relative_url }}"
+         class="card-footer-item">
+        Episode Details
+      </a>
+
+      {% if episode.youtube_id %}
+      <a href="https://www.youtube.com/watch?v={{ episode.youtube_id }}"
+         class="card-footer-item"
+         target="_blank"
+         rel="noopener noreferrer">
+        <span class="icon">
+          <i class="fab fa-youtube"></i>
+        </span>
+        <span>Watch</span>
+      </a>
+      {% endif %}
+
+    </footer>
+
+  </article>
+
+</div>
