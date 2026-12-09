@@ -1,8 +1,11 @@
 <nav class="navbar is-fixed-top" role="navigation" aria-label="main navigation">
   <div class="container">
     <div class="navbar-brand">
-      <a class="navbar-item" href="{{ '/' | relative_url }}">
-        <img src="{{ site.logo | relative_url }}" alt="{{ site.title }}" height="40">
+       <a class="navbar-item ngcc-brand" href="{{ '/' | relative_url }}">
+        <img class="ngcc-logo"
+            src="{{ site.logo | relative_url }}"
+            alt="">
+        <span class="ngcc-brand-name">{{ site.title }}</span>
       </a>
       <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="mainNavbar">
         <span aria-hidden="true"></span>
