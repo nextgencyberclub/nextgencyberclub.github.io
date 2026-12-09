@@ -980,3 +980,103 @@ a.has-text-link:hover {
 #programs {
   scroll-margin-top: 85px;
 }
+
+
+/* =========================================
+   NGCC Fireside Chats
+   ========================================= */
+
+.fireside-intro {
+  max-width: 850px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.8;
+}
+
+.fireside-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius);
+  box-shadow: 0 4px 15px rgba(15, 23, 42, 0.06);
+  transition: transform var(--transition),
+              box-shadow var(--transition);
+}
+
+.fireside-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+}
+
+.fireside-poster {
+  background-color: #f1f5f9;
+  overflow: hidden;
+}
+
+.fireside-poster a {
+  display: block;
+}
+
+.fireside-poster img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  transition: transform var(--transition);
+}
+
+.fireside-poster:hover img {
+  transform: scale(1.025);
+}
+
+.fireside-card .card-content {
+  flex: 1;
+  padding: 1.5rem;
+}
+
+.fireside-card-title {
+  line-height: 1.35;
+}
+
+.fireside-card-title a {
+  color: var(--color-primary);
+}
+
+.fireside-card-title a:hover {
+  color: #0284c7;
+}
+
+.fireside-speakers {
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.fireside-affiliation {
+  font-size: 0.9rem;
+  color: #64748b;
+}
+
+.fireside-date {
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+.fireside-summary {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #475569;
+}
+
+.fireside-cta {
+  background: linear-gradient(
+    160deg,
+    var(--color-primary),
+    var(--color-dark)
+  );
+}
+
+#episodes {
+  scroll-margin-top: 85px;
+}
