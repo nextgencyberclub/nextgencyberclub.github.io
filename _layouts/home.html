@@ -3,19 +3,74 @@ layout: default
 ---
 
 <!-- Hero -->
-<section class="hero home-hero is-large"{% if site.hero_image and site.hero_image != "" %} style="background-image: url('{{ site.hero_image | relative_url }}');"{% endif %}>
+<section class="hero home-hero home-hero-split">
   <div class="hero-body">
-    <div class="container home-hero-copy has-text-centered">
-      <h1 class="title has-text-white">{{ site.title }}</h1>
-      <p class="subtitle has-text-white mt-5">{{ site.description }}</p>
-<div class="buttons is-centered mt-6 home-hero-actions">
-  <a href="#programs" class="button is-gold is-medium">
-    Explore Programs
-  </a>
-  <a href="{{ '/contact/' | relative_url }}" class="button is-outlined is-white is-medium">
-    Get Involved
-  </a>
-</div>
+    <div class="container">
+
+      <div class="columns is-vcentered is-variable is-8">
+
+        <!-- Left: Introduction -->
+        <div class="column is-6">
+
+          <div class="home-hero-copy">
+
+            <p class="home-hero-eyebrow">
+              Learn &middot; Compete &middot; Connect &middot; Serve
+            </p>
+
+            <h1 class="title has-text-white">
+              {{ site.title }}
+            </h1>
+
+            <p class="subtitle has-text-white mt-5">
+              {{ site.description }}
+            </p>
+
+            <div class="buttons mt-6 home-hero-actions">
+
+              <a href="#programs"
+                 class="button is-gold is-medium">
+                Explore Programs
+              </a>
+
+              <a href="{{ '/contact/' | relative_url }}"
+                 class="button is-outlined is-white is-medium">
+                Get Involved
+              </a>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Right: Team Photo -->
+        <div class="column is-6">
+
+          {% if site.team_photo and site.team_photo != "" %}
+
+          <figure class="home-team-photo">
+
+            <img src="{{ site.team_photo | relative_url }}"
+                 alt="NextGen Cyber Club CyberPatriot team members"
+                 width="1600"
+                 height="1200"
+                 fetchpriority="high">
+
+            {% if site.team_photo_caption %}
+            <figcaption>
+              {{ site.team_photo_caption }}
+            </figcaption>
+            {% endif %}
+
+          </figure>
+
+          {% endif %}
+
+        </div>
+
+      </div>
+
     </div>
   </div>
 </section>
