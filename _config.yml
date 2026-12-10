@@ -19,6 +19,10 @@ logo: /assets/img/ngcc-logo.svg
 # Hero background image
 hero_image: ""
 
+# Homepage team photo
+team_photo: /assets/img/ngcc-team-2026.webp
+team_photo_caption: "NGCC CyberPatriot Team · 2026–2027"
+
 # Navigation links
 nav_links:
   - title: Home
