@@ -21,9 +21,9 @@ tags:
 
 ## About the Speakers
 
-**Jie (Amy) Zhang** is a Senior Staff Engineer and Technical Lead of Anti-Abuse Infrastructure at LinkedIn. With extensive industry experience at Amazon, Microsoft, and LinkedIn, she specializes in developing anti-abuse and anti-spam solutions that protect online platforms and their users from malicious activities.
+**Jie (Amy) Zhang** is a Senior Staff Engineer and Technical Lead of Anti-Abuse Infrastructure at LinkedIn. With extensive industry experience at Amazon, Microsoft, and LinkedIn, she specializes in developing anti-abuse and anti-spam solutions that protect online platforms and their users from malicious activities. Jie graduated from Nanjing University with Bachelor's in Computer Science and Technlogy, and Ph.D. in Electrical & Compter Engineering from The University of British Columbia. 
 
-**JunYuan Zeng** is a Staff Software Engineer on LinkedIn's Security Infrastructure Team, specializing in public key infrastructure (PKI). His previous work includes mobile payment security and malware analysis. He has also presented at prominent cybersecurity conferences, including Black Hat and DEF CON.
+**Junyuan Zeng** is a Staff Software Engineer on LinkedIn's Security Infrastructure Team, specializing in public key infrastructure (PKI). His previous work includes mobile payment security and malware analysis. He has also presented at prominent cybersecurity conferences, including Black Hat and DEF CON. Junyuan graduated from South China University of Technology with Bachelor's degree in Computer Science and Ph.D. in Computer Science from the University of Texas at Dallas. 
 
 ## About the Conversation
 
