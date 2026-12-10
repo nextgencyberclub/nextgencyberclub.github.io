@@ -21,7 +21,7 @@ tags:
 
 ## About the Speaker
 
-Yuan Tian is an associate professor of Electrical and Computer Engineering, Computer Science and the Institute of Law, Technology, and Public Policy at University of California, Los Angeles. Her research interests involve security and privacy and its interactions with computer systems, machine learning, and human-computer interaction. Her current research focuses on developing new technologies for protecting user privacy, particularly in the areas of the Internet of Things and machine learning. Professor Tian received her PhD degree in Computer Science from Carnegie Mellon University in 2017.
+**Yuan Tian** is an associate professor of Electrical and Computer Engineering, Computer Science and the Institute of Law, Technology, and Public Policy at University of California, Los Angeles. Her research interests involve security and privacy and its interactions with computer systems, machine learning, and human-computer interaction. Her current research focuses on developing new technologies for protecting user privacy, particularly in the areas of the Internet of Things and machine learning. Professor Tian received her PhD degree in Computer Science from Carnegie Mellon University in 2017.
 
 ## About the Conversation
 
