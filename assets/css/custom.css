@@ -1286,3 +1286,63 @@ a.has-text-link:hover {
   font-size: 0.75em;
   margin-left: 5px;
 }
+
+/* =========================================
+   NGCC Fireside Chats Category Filters
+   ========================================= */
+
+.fireside-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 2.5rem;
+}
+
+.fireside-filter {
+  padding: 10px 22px;
+  border: 1px solid #dbe2ea;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: var(--color-primary);
+  font-family: var(--font-family);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.fireside-filter:hover {
+  border-color: var(--color-accent);
+  background-color: #e0f2fe;
+  color: #0369a1;
+}
+
+.fireside-filter.is-active {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.fireside-filter:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.fireside-item.is-hidden {
+  display: none !important;
+}
+
+/* Mobile category filters */
+
+@media screen and (max-width: 768px) {
+  .fireside-filters {
+    gap: 8px;
+    margin-bottom: 2rem;
+  }
+
+  .fireside-filter {
+    padding: 8px 14px;
+    font-size: 0.8rem;
+  }
+}
