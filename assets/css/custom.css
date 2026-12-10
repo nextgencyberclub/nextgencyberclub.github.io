@@ -1267,3 +1267,22 @@ a.has-text-link:hover {
     padding-bottom: 2.5rem;
   }
 }
+
+/* Fireside Chats speaker website links */
+
+.fireside-speaker-link {
+  color: #0284c7;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+.fireside-speaker-link:hover {
+  color: #0369a1;
+  text-decoration: underline;
+}
+
+.fireside-speaker-link i {
+  font-size: 0.75em;
+  margin-left: 5px;
+}
