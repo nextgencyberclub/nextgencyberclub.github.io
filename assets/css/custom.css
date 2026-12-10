@@ -1346,3 +1346,27 @@ a.has-text-link:hover {
     font-size: 0.8rem;
   }
 }
+
+/* Clickable homepage program cards */
+
+.ngcc-program-link {
+  display: block;
+  height: 100%;
+  text-decoration: none !important;
+  color: inherit;
+  cursor: pointer;
+}
+
+.ngcc-program-link:hover {
+  border-color: var(--color-accent);
+  color: inherit;
+}
+
+.ngcc-program-link:hover h3 {
+  color: #0284C7;
+}
+
+.ngcc-program-link:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 4px;
+}
