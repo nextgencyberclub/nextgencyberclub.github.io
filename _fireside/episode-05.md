@@ -4,6 +4,7 @@ title: "Cybersecurity and Computer Science in the Age of AI"
 episode: "05"
 date: 2026-12-05
 category: "Academia"
+speaker_heading: "Guest Speaker"
 speakers: "Professor Yuan Tian"
 affiliation: "Associate Professor, University of California, Los Angeles (UCLA)"
 poster: /assets/img/fireside/episode-05.jpeg
