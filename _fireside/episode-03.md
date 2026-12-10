@@ -22,7 +22,7 @@ tags:
 
 ## About the Speaker
 
-April Xie is a software engineer at Google and a 2021 graduate of the Massachusetts Institute of Technology (MIT), where she studied Computer Science and Engineering. Her journey in cybersecurity began in high school, competing in CyberPatriot VII, VIII, and IX, ultimately advancing to the national finals in CyberPatriot IX.
+**April Xie** is a software engineer at Google and a 2021 graduate of the Massachusetts Institute of Technology (MIT), where she studied Computer Science and Engineering. Her journey in cybersecurity began in high school, competing in CyberPatriot VII, VIII, and IX, ultimately advancing to the national finals in CyberPatriot IX.
 
 Throughout her academic journey, April gained professional experience through internships at Northrop Grumman, Salesforce, and Google. She is also an advocate for STEM education and encouraging greater participation of young women in technology.
 
