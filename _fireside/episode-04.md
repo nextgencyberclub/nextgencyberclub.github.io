@@ -20,9 +20,9 @@ tags:
 
 ## About the Speakers
 
-Suresh Krishnan is a cybersecurity engineer who enjoys building practical solutions to emerging security problems. His recent work focuses on deepfake defense, exploring how AI and machine learning can help determine whether digital audio and video can be trusted. He is passionate about making complex cybersecurity concepts simple, practical, and engaing for the next generation. 
+Suresh Krishnan is a cybersecurity engineer who enjoys building practical solutions to emerging security problems. His recent work focuses on deepfake defense, exploring how AI and machine learning can help determine whether digital audio and video can be trusted. He is passionate about making complex cybersecurity concepts simple, practical, and engaing for the next generation. Suresh graduated from Bharathiar University with a Bachelor's degree in Computer Science and Master's in Information and Cybersecurity from UC Berkeley. 
 
-Sneha Rangari is a cybersecurity engineer specialzing in AI security and threat detection. She explores emerging threats like deepfakes and AI manipulation and enjoys inspiring young minds to discover the exciting world of cybersecurity. 
+Sneha Rangari is a cybersecurity engineer specialzing in AI security and threat detection. She explores emerging threats like deepfakes and AI manipulation and enjoys inspiring young minds to discover the exciting world of cybersecurity. Sneha graduated from Yeshwantrao Chavan College of Engineering with a Bachelor's degree in Electronics and Telecommunication, and Master of science in Cybersecurity from University of North Carolina at Charlotte.
 
 ## About the Conversation
 
