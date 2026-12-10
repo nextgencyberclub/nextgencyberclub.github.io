@@ -1353,13 +1353,17 @@ a.has-text-link:hover {
   display: block;
   height: 100%;
   text-decoration: none !important;
-  color: inherit;
+  color: inherit !important;
   cursor: pointer;
 }
 
-.ngcc-program-link:hover {
+.ngcc-program-link .ngcc-program-card {
+  height: 100%;
+  background-color: #ffffff;
+}
+
+.ngcc-program-link:hover .ngcc-program-card {
   border-color: var(--color-accent);
-  color: inherit;
 }
 
 .ngcc-program-link:hover h3 {
@@ -1369,4 +1373,5 @@ a.has-text-link:hover {
 .ngcc-program-link:focus-visible {
   outline: 3px solid var(--color-accent);
   outline-offset: 4px;
+  border-radius: var(--radius);
 }
