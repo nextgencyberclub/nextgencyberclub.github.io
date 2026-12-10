@@ -1,3 +1,4 @@
+
 ---
 layout: default
 title: Fireside Chats
@@ -54,10 +55,69 @@ permalink: /fireside/
 
     {% if episodes.size > 0 %}
 
-    <div class="columns is-multiline is-centered">
+    <!-- Category Filters -->
+    <div class="fireside-filters"
+         role="group"
+         aria-label="Filter Fireside Chats by category">
+
+      <button type="button"
+              class="fireside-filter is-active"
+              data-filter="all"
+              aria-pressed="true">
+        All Conversations
+      </button>
+
+      <button type="button"
+              class="fireside-filter"
+              data-filter="academia"
+              aria-pressed="false">
+        Academic Research
+      </button>
+
+      <button type="button"
+              class="fireside-filter"
+              data-filter="industry"
+              aria-pressed="false">
+        Industry
+      </button>
+
+      <button type="button"
+              class="fireside-filter"
+              data-filter="public-policy"
+              aria-pressed="false">
+        Public Policy
+      </button>
+
+    </div>
+
+    <!-- Episode Cards -->
+    <div class="columns is-multiline is-centered"
+         id="fireside-grid">
+
       {% for episode in episodes %}
         {% include fireside-card.html episode=episode %}
       {% endfor %}
+
+    </div>
+
+    <!-- Empty Category Message -->
+    <div id="fireside-empty"
+         class="has-text-centered py-6"
+         role="status"
+         hidden>
+
+      <span class="icon is-large">
+        <i class="fas fa-microphone fa-2x"></i>
+      </span>
+
+      <p class="title is-5 mt-4">
+        No Conversations in This Category Yet
+      </p>
+
+      <p class="has-text-grey">
+        Stay tuned for future Fireside Chats.
+      </p>
+
     </div>
 
     {% else %}
@@ -99,3 +159,54 @@ permalink: /fireside/
 
   </div>
 </section>
+
+<!-- Category Filtering -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  const buttons = document.querySelectorAll('.fireside-filter');
+  const episodes = document.querySelectorAll('#fireside-grid .fireside-item');
+  const emptyMessage = document.getElementById('fireside-empty');
+
+  buttons.forEach(function (button) {
+
+    button.addEventListener('click', function () {
+
+      const category = button.dataset.filter;
+      let visibleCount = 0;
+
+      // Update active category button
+      buttons.forEach(function (btn) {
+        btn.classList.remove('is-active');
+        btn.setAttribute('aria-pressed', 'false');
+      });
+
+      button.classList.add('is-active');
+      button.setAttribute('aria-pressed', 'true');
+
+      // Filter episode cards
+      episodes.forEach(function (episode) {
+
+        const matches =
+          category === 'all' ||
+          episode.dataset.category === category;
+
+        episode.classList.toggle('is-hidden', !matches);
+
+        if (matches) {
+          visibleCount++;
+        }
+
+      });
+
+      // Show empty category message
+      if (emptyMessage) {
+        emptyMessage.hidden = visibleCount !== 0;
+      }
+
+    });
+
+  });
+
+});
+</script>
