@@ -1,6 +1,7 @@
 {% assign episode = include.episode %}
 
-<div class="column is-6-tablet is-4-desktop">
+<div class="column is-6-tablet is-4-desktop fireside-item"
+     data-category="{{ episode.category | slugify }}">
 
   <article class="card fireside-card">
 
