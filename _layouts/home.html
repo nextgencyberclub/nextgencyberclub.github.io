@@ -274,10 +274,55 @@ layout: default
 </section>
 {% endif %}
 
+<!-- Latest Fireside Chats -->
+{% assign latest_episodes = site.fireside | sort: "date" | reverse %}
+
+{% if latest_episodes.size > 0 %}
+
+<section class="section section-alt" id="latest-fireside">
+  <div class="container">
+
+    <div class="home-section-header mb-6 reveal">
+
+      <h2 class="title is-3 section-heading">
+        Latest Fireside Chats
+      </h2>
+
+      <p class="has-text-grey">
+        Conversations with cybersecurity professionals,
+        researchers, and policymakers shaping the future
+        of digital security.
+      </p>
+
+    </div>
+
+    <div class="columns is-multiline is-centered">
+
+      {% for episode in latest_episodes limit:3 %}
+        {% include fireside-card.html episode=episode %}
+      {% endfor %}
+
+    </div>
+
+    <div class="has-text-centered mt-5 reveal">
+
+      <a href="{{ '/fireside/' | relative_url }}"
+         class="button is-link is-outlined">
+        &raquo; View All Fireside Chats
+      </a>
+
+    </div>
+
+  </div>
+</section>
+
+{% endif %}
+
+<!-- Latest posts -->
 <!-- Latest posts -->
 {% assign recent_posts = site.posts | slice: 0, 3 %}
 {% if recent_posts.size > 0 %}
-<section class="section section-alt">
+<section class="section">
   <div class="container">
     <div class="home-section-header mb-6 reveal">
       <h2 class="title is-3 section-heading">Latest Blog Posts</h2>
