@@ -1375,3 +1375,125 @@ a.has-text-link:hover {
   outline-offset: 4px;
   border-radius: var(--radius);
 }
+/* =========================================
+   NGCC Homepage Split Hero
+   ========================================= */
+
+.home-hero.home-hero-split {
+  min-height: 65vh;
+}
+
+.home-hero-split .hero-body {
+  display: flex;
+  align-items: center;
+  padding: 4.5rem 1.5rem;
+}
+
+.home-hero-split .container {
+  width: 100%;
+}
+
+.home-hero-split .home-hero-copy {
+  max-width: 100%;
+  text-align: left;
+}
+
+.home-hero-split .home-hero-eyebrow {
+  color: var(--color-accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+
+.home-hero-split .title {
+  font-size: clamp(2.5rem, 4vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.home-hero-split .subtitle {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  max-width: 540px;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.home-hero-split .home-hero-actions {
+  justify-content: flex-start;
+}
+
+/* Team photograph */
+
+.home-team-photo {
+  margin: 0;
+}
+
+.home-team-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+.home-team-photo figcaption {
+  color: #94A3B8;
+  font-size: 0.85rem;
+  text-align: center;
+  margin-top: 1rem;
+  letter-spacing: 0.03em;
+}
+
+/* Mobile layout */
+
+@media screen and (max-width: 768px) {
+
+  .home-hero.home-hero-split {
+    min-height: auto;
+  }
+
+  .home-hero-split .hero-body {
+    padding: 3rem 1.5rem;
+  }
+
+  .home-hero-split .home-hero-copy {
+    text-align: center;
+  }
+
+  .home-hero-split .title {
+    font-size: 2.75rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .home-hero-split .subtitle {
+    font-size: 1rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .home-hero-split .home-hero-actions {
+    justify-content: center;
+  }
+
+  .home-hero-split .home-hero-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+  }
+
+  .home-team-photo {
+    margin-top: 1.5rem;
+  }
+
+  .home-team-photo img {
+    border-radius: 12px;
+  }
+}
