@@ -6,7 +6,7 @@ date: 2026-06-19
 category: "Education"
 speakers: "NGCC CyberPatriot Team"
 affiliation: "NextGen Cyber Club"
-poster: /assets/img/fireside/episode-02.webp
+poster: /assets/img/ngcc-logo.svg
 youtube_id: "4V7eBdpe4Ek"
 description: >-
   A hands-on introduction to the CyberPatriot National Youth
