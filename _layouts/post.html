@@ -16,8 +16,28 @@ layout: default
       {% if page.subtitle %}
       <p class="subtitle is-5 has-text-white">{{ page.subtitle }}</p>
       {% endif %}
-      {% assign words = content | number_of_words %}
-      {% assign minutes = words | divided_by: 200 %}
+      
+      {% if page_author %}
+<p class="post-hero-author has-text-white mt-4">
+
+  By
+
+  {% if page.author_url %}
+  <a href="{{ page.author_url | escape }}"
+     target="_blank"
+     rel="noopener noreferrer">
+    {{ page_author }}
+  </a>
+  {% else %}
+    {{ page_author }}
+  {% endif %}
+
+</p>
+{% endif %}
+
+{% assign words = content | strip_html | number_of_words %}
+      
+    {% assign minutes = words | plus: 199 | divided_by: 200 %}
       {% if minutes < 1 %}{% assign minutes = 1 %}{% endif %}
       <p class="has-text-white is-size-6 mt-3">
         <span class="icon"><i class="fas fa-calendar-alt"></i></span>
@@ -35,14 +55,45 @@ layout: default
   <div class="container">
     <div class="columns is-centered">
       <div class="column is-8">
-        <div class="content">
-          {{ content }}
-        </div>
+{% if page.original_url %}
+<div class="blog-original-source mb-5">
+  <span class="icon">
+    <i class="fas fa-book-open"></i>
+  </span>
+  Originally published on
+  <a href="{{ page.original_url | escape }}"
+     target="_blank"
+     rel="noopener noreferrer">
+    the author's website
+  </a>.
+</div>
+{% endif %}
+
+<div class="content">
+  {{ content }}
+</div>
 
         {% if page_author %}
         <div class="post-author-note mt-5">
           <p class="card-meta mb-2">Written By</p>
-          <p class="post-author-name">{{ page_author }}</p>
+          
+        <p class="post-author-name">
+
+  {% if page.author_url %}
+  <a href="{{ page.author_url | escape }}"
+     target="_blank"
+     rel="noopener noreferrer">
+    {{ page_author }}
+    <span class="icon is-small">
+      <i class="fas fa-arrow-up-right-from-square"></i>
+    </span>
+  </a>
+  {% else %}
+    {{ page_author }}
+  {% endif %}
+
+</p>
+        
         </div>
         {% endif %}
 
