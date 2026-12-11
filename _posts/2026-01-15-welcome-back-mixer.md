@@ -6,6 +6,7 @@ author_first_name: Executive
 author_last_name: Board
 tags: [social, community]
 comments: false
+published: false
 ---
 
 We kicked off the spring semester with our Welcome Back Mixer! Over 40 students
