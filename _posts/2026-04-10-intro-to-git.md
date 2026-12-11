@@ -7,6 +7,7 @@ author_last_name: Board
 tags: [workshop, git, version-control]
 image: ""
 comments: false
+published: false
 ---
 
 This week's workshop introduced members to Git and GitHub for version control.
