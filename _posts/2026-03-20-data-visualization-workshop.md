@@ -6,6 +6,7 @@ author_first_name: Executive
 author_last_name: Board
 tags: [workshop, r, data-visualization]
 comments: false
+published: false
 ---
 
 Last Friday, we hosted a hands-on workshop on data visualization using R and
