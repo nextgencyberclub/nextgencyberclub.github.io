@@ -20,6 +20,45 @@ gallery:
 
 ## About the Event
 
-The Dublin Splatter Festival brings together members
-of the local community for a celebration of culture,
-creativity, and community engagement.
+The Dublin Splatter Festival is an annual multicultural
+community festival organized by the City of Dublin to
+celebrate cultural diversity, creativity, and community
+engagement.
+
+Held on September 12, 2026, at Emerald Glen Park, the
+festival brought together families, students, residents,
+and visitors from Dublin and the surrounding Tri-Valley
+communities, including Pleasanton, Livermore, San Ramon,
+and Danville.
+
+With participation from local businesses, nonprofit
+organizations, schools, cultural groups, and community
+service organizations, the festival provides an opportunity
+for people of all ages and backgrounds to connect, learn,
+and celebrate their community through interactive activities,
+cultural performances, educational exhibits, and community
+outreach.
+
+Learn more at the
+[City of Dublin's official Splatter Festival website](https://dublin.ca.gov/1145/Splatter).
+
+## Our Participation
+
+NextGen Cyber Club participated in the 2026 Dublin Splatter
+Festival as part of our commitment to community service
+and cybersecurity education.
+
+Through interactive cybersecurity activities, our members
+engaged with local families and children, promoted
+cybersecurity awareness, and encouraged safer digital habits.
+
+## Community Impact
+
+Our participation reflects NGCC's mission to make
+cybersecurity knowledge accessible beyond the classroom
+and competitive environment.
+
+By connecting with the broader community, we aim to
+help individuals of all ages develop greater awareness
+of digital security and become more confident in
+navigating an increasingly connected world.
