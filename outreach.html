@@ -1,0 +1,185 @@
+---
+layout: default
+title: Community Outreach
+subtitle: Building a safer digital world through education, awareness, and community service
+permalink: /outreach/
+---
+
+<!-- Hero -->
+<div class="outreach-page-hero">
+  {% include hero.html %}
+</div>
+
+<!-- Our Mission -->
+<section class="section outreach-about">
+  <div class="container">
+    <div class="has-text-centered reveal">
+
+      <h2 class="title is-3 section-heading">
+        Our Mission
+      </h2>
+
+      <p class="outreach-intro is-size-5">
+        We believe cybersecurity knowledge should be
+        accessible to everyone, regardless of age,
+        background, or technical experience.
+      </p>
+
+      <p class="outreach-intro mt-4">
+        Through community service, public education,
+        and cybersecurity awareness initiatives,
+        NextGen Cyber Club empowers individuals and
+        communities to navigate the digital world
+        safely and confidently.
+      </p>
+
+    </div>
+  </div>
+</section>
+
+<!-- How We Serve -->
+<section class="section section-alt">
+  <div class="container">
+
+    <div class="home-section-header mb-6 reveal">
+      <h2 class="title is-3 section-heading">
+        How We Serve
+      </h2>
+    </div>
+
+    <div class="columns is-multiline is-centered">
+
+      <!-- Cybersecurity Awareness -->
+      <div class="column is-4">
+        <div class="card ngcc-program-card">
+          <div class="card-content has-text-centered">
+
+            <span class="icon is-large ngcc-program-icon">
+              <i class="fas fa-shield-alt fa-2x"></i>
+            </span>
+
+            <h3 class="title is-5 mt-4">
+              Cybersecurity Awareness
+            </h3>
+
+            <p>
+              Promote safe digital habits and raise
+              awareness of online scams, phishing,
+              identity theft, and emerging cyber threats.
+            </p>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Public Education -->
+      <div class="column is-4">
+        <div class="card ngcc-program-card">
+          <div class="card-content has-text-centered">
+
+            <span class="icon is-large ngcc-program-icon">
+              <i class="fas fa-chalkboard-teacher fa-2x"></i>
+            </span>
+
+            <h3 class="title is-5 mt-4">
+              Public Education
+            </h3>
+
+            <p>
+              Make cybersecurity concepts accessible
+              through educational presentations,
+              demonstrations, and community workshops.
+            </p>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Community Service -->
+      <div class="column is-4">
+        <div class="card ngcc-program-card">
+          <div class="card-content has-text-centered">
+
+            <span class="icon is-large ngcc-program-icon">
+              <i class="fas fa-hands-helping fa-2x"></i>
+            </span>
+
+            <h3 class="title is-5 mt-4">
+              Community Service
+            </h3>
+
+            <p>
+              Give back to local communities through
+              volunteering, public events, and
+              cybersecurity-focused service initiatives.
+            </p>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Outreach Activities -->
+{% assign activities = site.outreach | sort: "date" | reverse %}
+
+<section class="section" id="activities">
+  <div class="container">
+
+    <div class="home-section-header mb-6 reveal">
+
+      <h2 class="title is-3 section-heading">
+        Outreach Activities
+      </h2>
+
+      <p class="has-text-grey">
+        Explore how our members are making a difference
+        in the community.
+      </p>
+
+    </div>
+
+    {% if activities.size > 0 %}
+
+    <div class="columns is-multiline is-centered">
+      {% for activity in activities %}
+        {% include outreach-card.html activity=activity %}
+      {% endfor %}
+    </div>
+
+    {% else %}
+
+    <div class="has-text-centered py-6">
+      <p class="has-text-grey">
+        Stay tuned for our community outreach activities.
+      </p>
+    </div>
+
+    {% endif %}
+
+  </div>
+</section>
+
+<!-- Get Involved -->
+<section class="section fireside-cta">
+  <div class="container has-text-centered">
+
+    <h2 class="title is-3 has-text-white">
+      Make a Difference
+    </h2>
+
+    <p class="has-text-white mb-5">
+      Interested in volunteering, hosting a cybersecurity
+      awareness workshop, or partnering with NGCC?
+      We would love to hear from you.
+    </p>
+
+    <a href="{{ '/contact/' | relative_url }}"
+       class="button is-gold is-medium">
+      Get Involved
+    </a>
+
+  </div>
+</section>
