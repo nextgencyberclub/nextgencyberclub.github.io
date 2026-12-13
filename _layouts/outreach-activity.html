@@ -115,3 +115,38 @@ layout: default
     </div>
   </div>
 </section>
+<!-- Outreach Photo Lightbox -->
+<dialog id="outreach-lightbox"
+        class="fireside-modal"
+        aria-label="Enlarged photograph">
+
+  <button type="button"
+          class="fireside-modal-close"
+          aria-label="Close photograph"
+          onclick="document.getElementById('outreach-lightbox').close()">
+    &times;
+  </button>
+
+  <img id="outreach-lightbox-image" alt="">
+
+</dialog>
+
+<script>
+  function openOutreachLightbox(button) {
+    const modal = document.getElementById('outreach-lightbox');
+    const modalImage = document.getElementById('outreach-lightbox-image');
+    const thumbnail = button.querySelector('img');
+
+    modalImage.src = thumbnail.src;
+    modalImage.alt = thumbnail.alt;
+
+    modal.showModal();
+  }
+
+  document.getElementById('outreach-lightbox')
+    .addEventListener('click', function(event) {
+      if (event.target === this) {
+        this.close();
+      }
+    });
+</script>
