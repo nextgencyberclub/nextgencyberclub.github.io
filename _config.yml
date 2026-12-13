@@ -86,6 +86,10 @@ collections:
   fireside:
     output: true
     permalink: /fireside/:name/
+
+  outreach:
+    output: true
+    permalink: /outreach/:name/
     
 # Default front matter
 defaults:
