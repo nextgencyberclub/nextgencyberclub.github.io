@@ -1626,3 +1626,41 @@ a.has-text-link:hover {
   }
 
 }
+/* ========================================
+   Community Outreach
+   ======================================== */
+
+.outreach-page-hero .hero-body {
+  padding: 5rem 1.5rem;
+}
+
+.outreach-page-hero .title {
+  margin-bottom: 1.5rem;
+}
+
+.outreach-about {
+  padding-top: 3.5rem;
+  padding-bottom: 3.5rem;
+}
+
+.outreach-intro {
+  max-width: 850px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.8;
+}
+
+#activities {
+  scroll-margin-top: 85px;
+}
+
+@media screen and (max-width: 768px) {
+  .outreach-page-hero .hero-body {
+    padding: 3rem 1.5rem;
+  }
+
+  .outreach-about {
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+  }
+}
