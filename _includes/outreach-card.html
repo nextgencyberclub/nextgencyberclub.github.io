@@ -1,0 +1,62 @@
+{% assign activity = include.activity %}
+
+<div class="column is-6-tablet is-4-desktop">
+  <article class="card outreach-card">
+
+    {% if activity.image %}
+    <div class="card-image outreach-card-image">
+      <a href="{{ activity.url | relative_url }}">
+        <img src="{{ activity.image | relative_url }}"
+             alt="{{ activity.title | escape }}"
+             loading="lazy">
+      </a>
+    </div>
+    {% endif %}
+
+    <div class="card-content">
+
+      {% if activity.category %}
+      <p class="outreach-category mb-3">
+        {{ activity.category }}
+      </p>
+      {% endif %}
+
+      <h3 class="title is-5">
+        <a href="{{ activity.url | relative_url }}">
+          {{ activity.title }}
+        </a>
+      </h3>
+
+      <p class="outreach-meta mb-2">
+        <span class="icon">
+          <i class="fas fa-calendar-alt"></i>
+        </span>
+        {{ activity.date | date: "%B %d, %Y" }}
+      </p>
+
+      {% if activity.location %}
+      <p class="outreach-meta mb-3">
+        <span class="icon">
+          <i class="fas fa-map-marker-alt"></i>
+        </span>
+        {{ activity.location }}
+      </p>
+      {% endif %}
+
+      {% if activity.description %}
+      <p class="outreach-summary mt-4">
+        {{ activity.description }}
+      </p>
+      {% endif %}
+
+    </div>
+
+    <footer class="card-footer">
+      <a href="{{ activity.url | relative_url }}"
+         class="card-footer-item">
+        Learn More &rarr;
+      </a>
+    </footer>
+
+  </article>
+</div>
