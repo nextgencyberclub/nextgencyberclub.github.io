@@ -1851,3 +1851,22 @@ a.has-text-link:hover {
     font-size: 1.5rem;
   }
 }
+/* =========================================
+   Outreach Photo Gallery Lightbox
+   ========================================= */
+
+.outreach-lightbox-button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.outreach-lightbox-button:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 4px;
+}
