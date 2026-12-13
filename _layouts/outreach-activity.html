@@ -71,15 +71,16 @@ layout: default
           <div class="column is-6-tablet">
             <figure class="outreach-gallery-item">
 
-              <a href="{{ photo.image | relative_url }}"
-                 target="_blank"
-                 rel="noopener noreferrer">
+<button type="button"
+        class="outreach-lightbox-button"
+        aria-label="Enlarge photograph {{ forloop.index }}"
+        onclick="openOutreachLightbox(this)">
 
-                <img src="{{ photo.image | relative_url }}"
-                     alt="{{ photo.caption | default: page.title | escape }}"
-                     loading="lazy">
+  <img src="{{ photo.image | relative_url }}"
+       alt="{{ photo.caption | default: page.title | escape }}"
+       loading="lazy">
 
-              </a>
+</button>
 
               {% if photo.caption %}
               <figcaption>
