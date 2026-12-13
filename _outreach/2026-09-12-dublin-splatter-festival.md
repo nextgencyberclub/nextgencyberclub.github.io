@@ -16,6 +16,7 @@ gallery:
   - image: /assets/img/outreach/2026-dublin-splatter/photo-03.jpeg
   - image: /assets/img/outreach/2026-dublin-splatter/photo-04.jpeg
   - image: /assets/img/outreach/2026-dublin-splatter/photo-05.jpeg
+  - image: /assets/img/outreach/2026-dublin-splatter/photo-06.jpeg
 ---
 
 ## About the Event
