@@ -49,9 +49,7 @@ NextGen Cyber Club participated in the 2026 Dublin Splatter
 Festival as part of our commitment to community service
 and cybersecurity education.
 
-Through interactive cybersecurity activities, our members
-engaged with local families and children, promoted
-cybersecurity awareness, and encouraged safer digital habits.
+The festival also provided an opportunity to introduce NextGen Cyber Club to the broader community, share our mission and programs, and encourage interested students to join our club and explore their passion for cybersecurity.
 
 ## Community Impact
 
