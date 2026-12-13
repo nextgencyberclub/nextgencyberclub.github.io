@@ -1765,3 +1765,89 @@ a.has-text-link:hover {
 .outreach-gallery-image img:hover {
   transform: scale(1.02);
 }
+/* =========================================
+   Outreach Activity Detail Page
+   ========================================= */
+
+.outreach-event-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  color: #64748b;
+  font-size: 0.95rem;
+}
+
+.outreach-event-meta i {
+  color: #0284c7;
+  margin-right: 6px;
+}
+
+.outreach-article-cover {
+  display: block;
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+}
+
+.outreach-article-content {
+  font-size: 1.05rem;
+  line-height: 1.85;
+}
+
+.outreach-article-content h2 {
+  color: var(--color-primary);
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.outreach-article-content p {
+  margin-bottom: 1.25rem;
+}
+
+.outreach-gallery-item {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.outreach-gallery-item a {
+  display: block;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.outreach-gallery-item img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.outreach-gallery-item img:hover {
+  transform: scale(1.03);
+}
+
+.outreach-gallery-item figcaption {
+  padding: 0.75rem;
+  color: #64748b;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+@media screen and (max-width: 768px) {
+  .outreach-event-meta {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .outreach-article-content h2 {
+    font-size: 1.5rem;
+  }
+}
