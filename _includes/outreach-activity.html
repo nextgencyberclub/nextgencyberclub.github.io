@@ -1,0 +1,136 @@
+---
+layout: default
+---
+
+<!-- Activity Hero -->
+<section class="hero page-hero is-medium">
+  <div class="hero-body">
+    <div class="container has-text-centered">
+
+      <h1 class="title is-2 has-text-white">
+        {{ page.title }}
+      </h1>
+
+      {% if page.subtitle %}
+      <p class="subtitle is-5 has-text-white">
+        {{ page.subtitle }}
+      </p>
+      {% endif %}
+
+      <p class="has-text-white mt-4">
+        <span class="icon">
+          <i class="fas fa-calendar-alt"></i>
+        </span>
+        {{ page.date | date: "%B %d, %Y" }}
+
+        {% if page.location %}
+        <span class="ml-4">
+          <span class="icon">
+            <i class="fas fa-map-marker-alt"></i>
+          </span>
+          {{ page.location }}
+        </span>
+        {% endif %}
+      </p>
+
+    </div>
+  </div>
+</section>
+
+<!-- Activity Content -->
+<section class="section">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-9">
+
+        <a href="{{ '/outreach/' | relative_url }}"
+           class="outreach-back-link">
+          &larr; All Outreach Activities
+        </a>
+
+        {% if page.image %}
+        <figure class="outreach-featured-image mt-5 mb-5">
+          <img src="{{ page.image | relative_url }}"
+               alt="{{ page.title | escape }}">
+        </figure>
+        {% endif %}
+
+        {% if page.category %}
+        <span class="tag is-campus-green mb-4">
+          {{ page.category }}
+        </span>
+        {% endif %}
+
+        <div class="content outreach-content">
+          {{ content }}
+        </div>
+
+        <!-- Photo Gallery -->
+        {% if page.gallery %}
+        <h2 class="title is-3 mt-6 mb-5">
+          Photo Gallery
+        </h2>
+
+        <div class="columns is-multiline">
+
+          {% for photo in page.gallery %}
+          <div class="column is-6">
+
+            <figure class="outreach-gallery-image">
+              <a href="{{ photo.image | relative_url }}"
+                 target="_blank"
+                 rel="noopener">
+                <img src="{{ photo.image | relative_url }}"
+                     alt="{{ photo.caption | default: page.title | escape }}"
+                     loading="lazy">
+              </a>
+
+              {% if photo.caption %}
+              <figcaption class="has-text-grey
+                                 has-text-centered
+                                 is-size-7 mt-2">
+                {{ photo.caption }}
+              </figcaption>
+              {% endif %}
+            </figure>
+
+          </div>
+          {% endfor %}
+
+        </div>
+        {% endif %}
+
+        <hr>
+
+        <div class="has-text-centered mt-5">
+          <a href="{{ '/outreach/' | relative_url }}"
+             class="button is-link is-outlined">
+            &larr; All Outreach Activities
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Get Involved -->
+<section class="section fireside-cta">
+  <div class="container has-text-centered">
+
+    <h2 class="title is-3 has-text-white">
+      Make a Difference
+    </h2>
+
+    <p class="has-text-white mb-5">
+      Help us build a safer and more informed
+      digital community.
+    </p>
+
+    <a href="{{ '/contact/' | relative_url }}"
+       class="button is-gold is-medium">
+      Get Involved
+    </a>
+
+  </div>
+</section>
