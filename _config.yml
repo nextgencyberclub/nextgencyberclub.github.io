@@ -113,6 +113,12 @@ defaults:
       type: "fireside"
     values:
       layout: "fireside-episode"
+      
+  - scope:
+      path: ""
+      type: "cyberpatriot"
+    values:
+      layout: "cyberpatriot-activity"
 
 # Plugins
 plugins:
