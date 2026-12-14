@@ -1,0 +1,178 @@
+---
+layout: default
+---
+
+<!-- Hero Banner -->
+{% include hero.html %}
+
+<!-- CyberPatriot Article -->
+<section class="section">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-9">
+
+        <!-- Back Navigation Destination -->
+        {% assign back_url = '/cyberpatriot/' %}
+
+        {% if page.type == "competition" %}
+          {% assign back_url = '/cyberpatriot/#achievements' %}
+        {% elsif page.type == "camp" %}
+          {% assign back_url = '/cyberpatriot/#summer-camp' %}
+        {% endif %}
+
+        <!-- Top Back Navigation -->
+        <div class="mb-5">
+          <a href="{{ back_url | relative_url }}"
+             class="outreach-back-link">
+            <i class="fas fa-arrow-left mr-2"></i>
+            Back to CyberPatriot
+          </a>
+        </div>
+
+        <!-- Activity Information -->
+        <div class="outreach-event-meta mb-5">
+
+          <span>
+            <i class="fas fa-calendar-alt"></i>
+
+            {% if page.season %}
+              {{ page.season }}
+            {% elsif page.date_display %}
+              {{ page.date_display }}
+            {% else %}
+              {{ page.date | date: "%B %-d, %Y" }}
+            {% endif %}
+          </span>
+
+          {% if page.location %}
+          <span>
+            <i class="fas fa-map-marker-alt"></i>
+            {{ page.location }}
+          </span>
+          {% endif %}
+
+          {% if page.category %}
+          <span>
+            <i class="fas fa-shield-alt"></i>
+            {{ page.category }}
+          </span>
+          {% endif %}
+
+        </div>
+
+        <!-- Cover Photograph -->
+        {% if page.image %}
+        <figure class="mb-6">
+
+          <img class="outreach-article-cover"
+               src="{{ page.image | relative_url }}"
+               alt="{{ page.title | escape }}">
+
+          {% if page.image_caption %}
+          <figcaption class="has-text-centered has-text-grey is-size-7 mt-2">
+            {{ page.image_caption }}
+          </figcaption>
+          {% endif %}
+
+        </figure>
+        {% endif %}
+
+        <!-- Article Content -->
+        <div class="content outreach-article-content">
+          {{ content }}
+        </div>
+
+        <!-- Photo Gallery -->
+        {% if page.gallery.size > 0 %}
+
+        <h2 class="title is-3 section-heading has-text-centered mt-6 mb-5">
+          Photo Gallery
+        </h2>
+
+        <div class="columns is-multiline">
+
+          {% for photo in page.gallery %}
+
+          <div class="column is-6-tablet">
+            <figure class="outreach-gallery-item">
+
+              <button type="button"
+                      class="outreach-lightbox-button"
+                      aria-label="Enlarge photograph {{ forloop.index }}"
+                      onclick="openCyberPatriotLightbox(this)">
+
+                <img src="{{ photo.image | relative_url }}"
+                     alt="{{ photo.caption | default: page.title | escape }}"
+                     loading="lazy">
+
+              </button>
+
+              {% if photo.caption %}
+              <figcaption>
+                {{ photo.caption }}
+              </figcaption>
+              {% endif %}
+
+            </figure>
+          </div>
+
+          {% endfor %}
+
+        </div>
+
+        {% endif %}
+
+        <hr>
+
+        <!-- Bottom Back Navigation -->
+        <a href="{{ back_url | relative_url }}"
+           class="button is-link is-outlined">
+
+          <span class="icon">
+            <i class="fas fa-arrow-left"></i>
+          </span>
+
+          <span>Back to CyberPatriot</span>
+
+        </a>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Photo Lightbox -->
+<dialog id="cyberpatriot-lightbox"
+        class="fireside-modal"
+        aria-label="Enlarged photograph">
+
+  <button type="button"
+          class="fireside-modal-close"
+          aria-label="Close photograph"
+          onclick="document.getElementById('cyberpatriot-lightbox').close()">
+    &times;
+  </button>
+
+  <img id="cyberpatriot-lightbox-image" alt="">
+
+</dialog>
+
+<script>
+  function openCyberPatriotLightbox(button) {
+    const modal = document.getElementById('cyberpatriot-lightbox');
+    const modalImage = document.getElementById('cyberpatriot-lightbox-image');
+    const thumbnail = button.querySelector('img');
+
+    modalImage.src = thumbnail.src;
+    modalImage.alt = thumbnail.alt;
+
+    modal.showModal();
+  }
+
+  document.getElementById('cyberpatriot-lightbox')
+    .addEventListener('click', function(event) {
+      if (event.target === this) {
+        this.close();
+      }
+    });
+</script>
