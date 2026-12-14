@@ -282,10 +282,14 @@ permalink: /cyberpatriot/
     </div>
 
     <!-- Summer Camp Articles -->
-    {% assign camps = site.cyberpatriot
-       | where: "type", "camp"
-       | sort: "date"
-       | reverse %}
+{% assign camps = "" | split: "," %}
+
+{% if site.cyberpatriot %}
+  {% assign camps = site.cyberpatriot
+     | where: "type", "camp"
+     | sort: "date"
+     | reverse %}
+{% endif %}
 
     {% if camps.size > 0 %}
 
@@ -317,10 +321,14 @@ permalink: /cyberpatriot/
 
     </div>
 
-    {% assign seasons = site.cyberpatriot
-       | where: "type", "competition"
-       | sort: "date"
-       | reverse %}
+{% assign seasons = "" | split: "," %}
+
+{% if site.cyberpatriot %}
+  {% assign seasons = site.cyberpatriot
+     | where: "type", "competition"
+     | sort: "date"
+     | reverse %}
+{% endif %}
 
     {% if seasons.size > 0 %}
 
