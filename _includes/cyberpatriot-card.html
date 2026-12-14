@@ -1,0 +1,89 @@
+{% assign activity = include.activity %}
+
+<div class="column is-6-tablet is-4-desktop">
+
+  <article class="card post-card cyberpatriot-card">
+
+    <!-- Cover Photograph -->
+    {% if activity.image %}
+    <div class="card-image">
+
+      <a href="{{ activity.url | relative_url }}">
+        <figure class="image is-16by9">
+
+          <img src="{{ activity.image | relative_url }}"
+               alt="{{ activity.title | escape }}"
+               loading="lazy">
+
+        </figure>
+      </a>
+
+    </div>
+    {% endif %}
+
+    <!-- Card Content -->
+    <div class="card-content">
+
+      {% if activity.category %}
+      <p class="card-kicker mb-2">
+        {{ activity.category }}
+      </p>
+      {% endif %}
+
+      <h3 class="title is-4">
+
+        <a href="{{ activity.url | relative_url }}">
+          {{ activity.title }}
+        </a>
+
+      </h3>
+
+      <!-- Season or Date -->
+      <p class="has-text-grey is-size-7 mb-3">
+
+        <i class="fas fa-calendar-alt mr-1"></i>
+
+        {% if activity.season %}
+          {{ activity.season }}
+        {% elsif activity.date_display %}
+          {{ activity.date_display }}
+        {% else %}
+          {{ activity.date | date: "%B %-d, %Y" }}
+        {% endif %}
+
+      </p>
+
+      {% if activity.location %}
+      <p class="has-text-grey is-size-7 mb-3">
+        <i class="fas fa-map-marker-alt mr-1"></i>
+        {{ activity.location }}
+      </p>
+      {% endif %}
+
+      {% if activity.description %}
+      <p class="post-card-excerpt">
+        {{ activity.description }}
+      </p>
+      {% endif %}
+
+    </div>
+
+    <!-- Learn More -->
+    <footer class="card-footer">
+
+      <a href="{{ activity.url | relative_url }}"
+         class="card-footer-item">
+
+        Learn More
+
+        <span class="icon ml-2">
+          <i class="fas fa-arrow-right"></i>
+        </span>
+
+      </a>
+
+    </footer>
+
+  </article>
+
+</div>
