@@ -1,0 +1,61 @@
+---
+layout: cyberpatriot-activity
+title: CyberPatriot 19
+subtitle: 2026–2027 National Youth Cyber Defense Competition
+date: 2026-12-14
+season: "2026–2027 Season"
+type: competition
+category: Competition
+description: >-
+  Follow NextGen Cyber Club's journey through CyberPatriot 19,
+  showcasing our teams, technical development, competition
+  experiences, and achievements.
+image: /assets/img/ngcc-team-2026.webp
+image_caption: NextGen Cyber Club CyberPatriot Team
+---
+
+## Season Overview
+
+NextGen Cyber Club is participating in CyberPatriot 19, the
+2026–2027 season of the National Youth Cyber Defense Competition
+organized by the Air & Space Forces Association.
+
+Throughout the competition season, our members develop practical
+cybersecurity skills, strengthen their technical knowledge, and
+work collaboratively to defend computer systems and networks.
+
+## Our Teams
+
+Our CyberPatriot competitors work together to identify security
+vulnerabilities, secure operating systems, investigate forensic
+questions, and solve networking challenges.
+
+Team members develop experience in:
+
+- Windows and Windows Server security
+- Linux system administration and security
+- Network security and Cisco networking
+- Digital forensics
+- Vulnerability assessment and remediation
+- Teamwork and problem-solving
+
+## Competition Journey
+
+The CyberPatriot 19 season is currently in progress.
+
+Our members continue to train, compete, and build their
+cybersecurity skills throughout the competition rounds.
+
+## Results & Achievements
+
+Competition results and team achievements will be updated
+throughout the 2026–2027 season.
+
+## Looking Ahead
+
+Beyond competition results, CyberPatriot provides our members
+with opportunities to develop technical expertise, leadership,
+critical thinking, and collaboration skills.
+
+We look forward to continuing our competition journey and
+sharing our progress with the NGCC community.
