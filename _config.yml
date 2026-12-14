@@ -90,6 +90,10 @@ collections:
   outreach:
     output: true
     permalink: /outreach/:name/
+
+  cyberpatriot:
+    output: true
+    permalink: /cyberpatriot/:name/
     
 # Default front matter
 defaults:
