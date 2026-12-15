@@ -2013,3 +2013,291 @@ a.has-text-link:hover {
 .cyberpatriot-card .card-footer {
   margin-top: auto;
 }
+
+/* ==================================================
+   CyberPatriot Season Statistics Dashboard
+   ================================================== */
+
+.cp-stats {
+  margin: 2rem 0 3rem;
+  padding: 1.75rem;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+  color: #334155;
+}
+
+.cp-stats [hidden] {
+  display: none !important;
+}
+
+/* National Statistics Cards */
+
+.cp-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.cp-stat-card {
+  padding: 1.5rem 0.75rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.cp-stat-card > i {
+  color: #0284c7;
+  font-size: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.cp-stat-number {
+  color: #0284c7;
+  font-size: clamp(1.6rem, 4vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+}
+
+.cp-stat-label {
+  color: #64748b;
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-top: 0.5rem;
+}
+
+/* Dashboard Sections */
+
+.cp-stats-section {
+  margin-top: 2rem;
+}
+
+.cp-stats-section + .cp-stats-section {
+  border-top: 1px solid #e2e8f0;
+  padding-top: 1.75rem;
+}
+
+.cp-stats .cp-stats-heading {
+  color: #0f172a;
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 0 0 1.25rem;
+}
+
+/* Division Participation */
+
+.cp-division-row {
+  margin-bottom: 1.25rem;
+}
+
+.cp-division-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  margin-bottom: 0.45rem;
+}
+
+.cp-percentage {
+  color: #64748b;
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+.cp-bar-track {
+  height: 12px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+.cp-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+/* Division Selector */
+
+.cp-stats-tabs {
+  display: flex;
+  gap: 0.35rem;
+  background: #f1f5f9;
+  border-radius: 9px;
+  padding: 0.3rem;
+  margin-bottom: 1.5rem;
+}
+
+.cp-stats-tab {
+  flex: 1;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #64748b;
+  padding: 0.7rem 0.5rem;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.cp-stats-tab.is-active {
+  background: #ffffff;
+  color: #0284c7;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
+}
+
+/* State Rankings */
+
+.cp-state-row {
+  display: grid;
+  grid-template-columns: 20px 110px minmax(0, 1fr) 42px;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+  font-size: 0.875rem;
+}
+
+.cp-state-rank {
+  color: #94a3b8;
+  font-size: 0.75rem;
+}
+
+.cp-state-name {
+  color: #334155;
+  font-weight: 500;
+}
+
+.cp-state-track {
+  min-width: 0;
+}
+
+.cp-state-fill {
+  height: 23px;
+  border-radius: 4px;
+  background: #9dc3db;
+}
+
+.cp-state-row.is-leading .cp-state-fill {
+  background: #0284c7;
+}
+
+.cp-state-row.is-leading .cp-state-name {
+  color: #0f172a;
+  font-weight: 700;
+}
+
+.cp-state-count {
+  color: #0f172a;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* Expand Rankings Button */
+
+.cp-stats-expand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.75rem;
+  margin-top: 1.25rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #0284c7;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cp-stats-expand:hover {
+  background: #f0f9ff;
+  border-color: #7dd3fc;
+}
+
+.cp-stats button:focus-visible {
+  outline: 2px solid #0284c7;
+  outline-offset: 3px;
+}
+
+/* Participation Insight */
+
+.cp-stats-insight {
+  margin-top: 1.25rem;
+  padding: 1rem 1.1rem;
+  background: #f0f9ff;
+  border-left: 3px solid #0284c7;
+  border-radius: 0 8px 8px 0;
+  color: #334155;
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
+.cp-stats-insight i {
+  color: #0284c7;
+  margin-right: 0.35rem;
+}
+
+/* Data Source */
+
+.cp-stats-source {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e2e8f0;
+  color: #64748b;
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+/* Mobile Layout */
+
+@media screen and (max-width: 768px) {
+
+  .cp-stats {
+    padding: 1rem;
+  }
+
+  .cp-stats-grid {
+    gap: 0.5rem;
+  }
+
+  .cp-stat-card {
+    padding: 1rem 0.35rem;
+  }
+
+  .cp-stat-card > i {
+    font-size: 1.2rem;
+  }
+
+  .cp-stat-label {
+    font-size: 0.7rem;
+  }
+
+  .cp-state-row {
+    grid-template-columns: 14px 85px minmax(0, 1fr) 32px;
+    gap: 0.4rem;
+    font-size: 0.75rem;
+  }
+
+  .cp-state-fill {
+    height: 19px;
+  }
+
+  .cp-division-label {
+    font-size: 0.8rem;
+  }
+
+  .cp-percentage {
+    font-size: 0.7rem;
+  }
+
+}
