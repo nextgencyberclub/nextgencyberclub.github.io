@@ -1,0 +1,69 @@
+# CyberPatriot 19 Registration Statistics
+# Source: CyberPatriot 19 List of Registered Teams
+
+season: "2026–2027"
+updated: "November 4, 2026"
+source: "CyberPatriot 19 List of Registered Teams"
+
+total_teams: 4357
+us_teams: 4100
+us_states: 50
+us_territories: 4
+countries: 7
+
+divisions:
+  - name: Open Division
+    teams: 2484
+    color: "#0284c7"
+
+  - name: All Service Division
+    teams: 1253
+    color: "#64748b"
+
+  - name: Middle School Division
+    teams: 620
+    color: "#94a3b8"
+
+states_all:
+  - { name: California, teams: 776 }
+  - { name: Texas, teams: 613 }
+  - { name: Virginia, teams: 314 }
+  - { name: Florida, teams: 228 }
+  - { name: Georgia, teams: 194 }
+  - { name: Maryland, teams: 160 }
+  - { name: Alabama, teams: 151 }
+  - { name: Colorado, teams: 123 }
+  - { name: New Jersey, teams: 112 }
+  - { name: Michigan, teams: 96 }
+
+states_open:
+  - { name: California, teams: 489 }
+  - { name: Texas, teams: 308 }
+  - { name: Virginia, teams: 214 }
+  - { name: Georgia, teams: 116 }
+  - { name: Maryland, teams: 115 }
+  - { name: Florida, teams: 90 }
+  - { name: Michigan, teams: 84 }
+  - { name: Colorado, teams: 83 }
+  - { name: Alabama, teams: 77 }
+  - { name: Nevada, teams: 67 }
+
+countries_breakdown:
+  - { name: United States, teams: 4100 }
+  - { name: Canada, teams: 249 }
+  - { name: Japan, teams: 3 }
+  - { name: Germany, teams: 2 }
+  - { name: Belgium, teams: 1 }
+  - { name: Italy, teams: 1 }
+  - { name: South Korea, teams: 1 }
+
+insights:
+  all: >-
+    California leads the nation with 776 registered teams.
+    California and Texas together account for approximately
+    34% of all U.S. registrations.
+
+  open: >-
+    California leads the Open Division with 489 registered
+    teams, representing approximately 19.7% of worldwide
+    Open Division registrations.
