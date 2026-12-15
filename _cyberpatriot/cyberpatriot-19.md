@@ -14,15 +14,29 @@ image: /assets/img/ngcc-team-2026.webp
 image_caption: NextGen Cyber Club CyberPatriot Team
 ---
 
+
 ## Season Overview
 
-NextGen Cyber Club is participating in CyberPatriot 19, the
-2026–2027 season of the National Youth Cyber Defense Competition
-organized by the Air & Space Forces Association.
+NextGen Cyber Club is participating in CyberPatriot 19,
+the 2026–2027 season of the National Youth Cyber Defense
+Competition organized by the Air & Space Forces Association.
 
-Throughout the competition season, our members develop practical
-cybersecurity skills, strengthen their technical knowledge, and
-work collaboratively to defend computer systems and networks.
+CyberPatriot 19 brings together 4,357 registered teams
+from seven countries, with representation from all 50
+U.S. states, Washington, D.C., and four U.S. territories.
+
+The Open Division, in which NextGen Cyber Club competes,
+is the largest competition division, accounting for
+approximately 57% of all registered teams.
+
+{% include cyberpatriot-stats.html season="cp19" %}
+
+Participating in such a large and competitive field
+provides NGCC members with opportunities to challenge
+themselves, develop practical cybersecurity skills,
+and compete alongside student teams from across the
+nation and around the world.
+
 
 ## Our Teams
 
