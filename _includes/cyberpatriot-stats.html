@@ -1,0 +1,272 @@
+{% assign stats = site.data.cyberpatriot[include.season] %}
+
+{% if stats %}
+
+<div class="cp-stats">
+
+  <!-- National Participation -->
+  <div class="cp-stats-grid">
+
+    <div class="cp-stat-card">
+      <i class="fas fa-users" aria-hidden="true"></i>
+      <div class="cp-stat-number">
+        {{ stats.total_teams | divided_by: 1000 }},{{ stats.total_teams | modulo: 1000 | prepend: "00" | slice: -3, 3 }}
+      </div>
+      <div class="cp-stat-label">Registered Teams</div>
+    </div>
+
+    <div class="cp-stat-card">
+      <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+      <div class="cp-stat-number">
+        {{ stats.us_states }}
+      </div>
+      <div class="cp-stat-label">U.S. States</div>
+    </div>
+
+    <div class="cp-stat-card">
+      <i class="fas fa-globe-americas" aria-hidden="true"></i>
+      <div class="cp-stat-number">
+        {{ stats.countries }}
+      </div>
+      <div class="cp-stat-label">Countries</div>
+    </div>
+
+  </div>
+
+  <!-- Competition Divisions -->
+  <div class="cp-stats-section">
+
+    <h3 class="cp-stats-heading">
+      Competition Divisions
+    </h3>
+
+    {% for division in stats.divisions %}
+
+      {% assign percentage = division.teams
+         | times: 100.0
+         | divided_by: stats.total_teams
+         | round: 1 %}
+
+      <div class="cp-division-row">
+
+        <div class="cp-division-label">
+          <span>{{ division.name }}</span>
+
+          <strong>
+            {{ division.teams }}
+            <span class="cp-percentage">
+              ({{ percentage }}%)
+            </span>
+          </strong>
+        </div>
+
+        <div class="cp-bar-track" aria-hidden="true">
+          <div class="cp-bar-fill"
+               style="width: {{ percentage }}%;
+                      background: {{ division.color }};">
+          </div>
+        </div>
+
+      </div>
+
+    {% endfor %}
+
+  </div>
+
+  <!-- State Participation -->
+  <div class="cp-stats-section">
+
+    <h3 class="cp-stats-heading">
+      Leading States by Participation
+    </h3>
+
+    <!-- Division Selector -->
+    <div class="cp-stats-tabs"
+         role="group"
+         aria-label="Select competition division">
+
+      <button type="button"
+              class="cp-stats-tab is-active"
+              data-division="all"
+              aria-pressed="true">
+        All Divisions
+      </button>
+
+      <button type="button"
+              class="cp-stats-tab"
+              data-division="open"
+              aria-pressed="false">
+        Open Division
+      </button>
+
+    </div>
+
+    <!-- State Rankings -->
+    {% assign groups = "all,open" | split: "," %}
+
+    {% for group in groups %}
+
+      {% if group == "all" %}
+        {% assign states = stats.states_all %}
+      {% else %}
+        {% assign states = stats.states_open %}
+      {% endif %}
+
+      {% assign max_teams = states.first.teams %}
+
+      <div class="cp-state-panel"
+           data-panel="{{ group }}"
+           {% if group == "open" %}hidden{% endif %}>
+
+        {% for state in states %}
+
+          {% assign width = state.teams
+             | times: 100.0
+             | divided_by: max_teams
+             | round: 2 %}
+
+          <div class="cp-state-row
+                      {% if forloop.first %}is-leading{% endif %}"
+               {% if forloop.index > 5 %}
+               data-extra-state hidden
+               {% endif %}>
+
+            <span class="cp-state-rank">
+              {{ forloop.index }}
+            </span>
+
+            <span class="cp-state-name">
+              {{ state.name }}
+            </span>
+
+            <div class="cp-state-track"
+                 aria-hidden="true">
+              <div class="cp-state-fill"
+                   style="width: {{ width }}%;">
+              </div>
+            </div>
+
+            <span class="cp-state-count">
+              {{ state.teams }}
+            </span>
+
+          </div>
+
+        {% endfor %}
+
+      </div>
+
+    {% endfor %}
+
+    <!-- Expand State Rankings -->
+    <button type="button"
+            class="cp-stats-expand"
+            aria-expanded="false">
+
+      <span>Show top 10 states</span>
+      <i class="fas fa-chevron-down"
+         aria-hidden="true"></i>
+
+    </button>
+
+    <!-- Participation Insights -->
+    <div class="cp-stats-insight">
+
+      <div data-insight="all">
+        <i class="fas fa-chart-line"
+           aria-hidden="true"></i>
+        {{ stats.insights.all }}
+      </div>
+
+      <div data-insight="open" hidden>
+        <i class="fas fa-chart-line"
+           aria-hidden="true"></i>
+        {{ stats.insights.open }}
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Data Source -->
+  <div class="cp-stats-source">
+    Source: {{ stats.source }} · {{ stats.updated }}
+  </div>
+
+</div>
+
+<script>
+(function () {
+
+  document.querySelectorAll('.cp-stats').forEach(function (dashboard) {
+
+    if (dashboard.dataset.initialized) return;
+
+    dashboard.dataset.initialized = 'true';
+
+    const tabs = dashboard.querySelectorAll('.cp-stats-tab');
+    const panels = dashboard.querySelectorAll('.cp-state-panel');
+    const insights = dashboard.querySelectorAll('[data-insight]');
+    const expandButton = dashboard.querySelector('.cp-stats-expand');
+
+    let activeDivision = 'all';
+    let expanded = false;
+
+    function render() {
+
+      tabs.forEach(function (tab) {
+        const active = tab.dataset.division === activeDivision;
+
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-pressed', String(active));
+      });
+
+      panels.forEach(function (panel) {
+        panel.hidden = panel.dataset.panel !== activeDivision;
+      });
+
+      insights.forEach(function (insight) {
+        insight.hidden = insight.dataset.insight !== activeDivision;
+      });
+
+      dashboard.querySelectorAll('[data-extra-state]')
+        .forEach(function (row) {
+          row.hidden = !expanded;
+        });
+
+      expandButton.setAttribute(
+        'aria-expanded',
+        String(expanded)
+      );
+
+      expandButton.querySelector('span').textContent =
+        expanded ? 'Show top 5 states' : 'Show top 10 states';
+
+      expandButton.querySelector('i').className =
+        expanded
+          ? 'fas fa-chevron-up'
+          : 'fas fa-chevron-down';
+    }
+
+    tabs.forEach(function (tab) {
+
+      tab.addEventListener('click', function () {
+        activeDivision = tab.dataset.division;
+        render();
+      });
+
+    });
+
+    expandButton.addEventListener('click', function () {
+      expanded = !expanded;
+      render();
+    });
+
+    render();
+
+  });
+
+})();
+</script>
+
+{% endif %}
