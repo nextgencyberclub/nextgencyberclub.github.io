@@ -1,0 +1,99 @@
+# CyberPatriot 19 Competition Results
+# Open Division
+# Updated after Round 2
+
+season: "2026–2027"
+stage: "Rounds 1 & 2"
+updated: "December 8, 2026"
+source: "CyberPatriot 19 Round 2 Final Scores"
+
+team:
+  name: NextGen Cyber Club
+  id: "19-0479"
+  division: Open Division
+  state: California
+  tier: Platinum
+
+overall:
+  score: 550.85
+  max_score: 560
+  national_rank: 40
+  california_rank: 11
+  national_total: 1831
+  california_total: 337
+
+rounds:
+  - name: Round 1
+    score: 229.71
+    max_score: 230
+    national_rank: "T-5th"
+    california_rank: "T-3rd"
+
+  - name: Round 2
+    score: 321.14
+    max_score: 330
+    national_rank: "T-92nd"
+    california_rank: "18th"
+
+components:
+  - name: Round 1
+    score: 229.71
+    max_score: 230
+
+  - name: Round 2 Security Images
+    score: 292
+    max_score: 300
+
+  - name: Networking Quiz
+    score: 10
+    max_score: 10
+
+  - name: Cisco Packet Tracer
+    score: 19.14
+    max_score: 20
+
+participation:
+  registered: 2484
+  listed: 1856
+  round1: 1770
+  round2: 1769
+  both_rounds: 1714
+  tiered: 1831
+  withdrawn: 25
+
+tiers:
+  national:
+    label: National
+    total: 1831
+    ngcc_rank: 40
+    platinum_total: 554
+    breakdown:
+      - name: Platinum
+        teams: 554
+        color: "#64748b"
+
+      - name: Gold
+        teams: 737
+        color: "#d4a72c"
+
+      - name: Silver
+        teams: 540
+        color: "#b9c4d0"
+
+  california:
+    label: California
+    total: 337
+    ngcc_rank: 11
+    platinum_total: 120
+    breakdown:
+      - name: Platinum
+        teams: 120
+        color: "#64748b"
+
+      - name: Gold
+        teams: 129
+        color: "#d4a72c"
+
+      - name: Silver
+        teams: 88
+        color: "#b9c4d0"
