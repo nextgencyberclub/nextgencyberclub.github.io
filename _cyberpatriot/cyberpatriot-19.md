@@ -60,10 +60,37 @@ The CyberPatriot 19 season is currently in progress.
 Our members continue to train, compete, and build their
 cybersecurity skills throughout the competition rounds.
 
+
 ## Results & Achievements
 
-Competition results and team achievements will be updated
-throughout the 2026–2027 season.
+NextGen Cyber Club delivered a strong performance in the
+first two rounds of CyberPatriot 19, qualifying for the
+Platinum Tier, the highest competition tier in the Open
+Division.
+
+Competing in a field of 2,484 registered Open Division
+teams, NGCC Team 19-0479 earned a combined score of
+550.85 out of 560 possible points, achieving 98.37%
+of the maximum score.
+
+Following Round 2, NGCC ranked 40th across the Open
+Division and 11th in California, placing among the
+top 2.2% of tiered Open Division teams.
+
+{% include cyberpatriot-results.html season="cp19-results" %}
+
+One of the team's most notable achievements came in
+Round 1, when NGCC earned a near-perfect score of
+229.71 out of 230 points, tying for fifth place across
+the Open Division and third place in California.
+
+These achievements reflect our members' dedication
+to cybersecurity education, technical excellence,
+teamwork, and continuous improvement.
+
+Our competition journey continues as we prepare for
+the subsequent rounds of CyberPatriot 19.
+
 
 ## Looking Ahead
 
