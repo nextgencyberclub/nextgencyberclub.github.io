@@ -2301,3 +2301,381 @@ a.has-text-link:hover {
   }
 
 }
+
+/* ==================================================
+   CyberPatriot Results & Achievements Dashboard
+   ================================================== */
+
+.cp-results {
+  margin: 2rem 0 3rem;
+  padding: 1.75rem;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+  color: #334155;
+}
+
+.cp-results [hidden] {
+  display: none !important;
+}
+
+/* Platinum Qualification Banner */
+
+.cp-results-banner {
+  padding: 2.5rem 1.25rem;
+  background: linear-gradient(
+    135deg,
+    #0f172a 0%,
+    #1e293b 65%,
+    #334155 100%
+  );
+  border-radius: 12px;
+  text-align: center;
+  color: #ffffff;
+}
+
+.cp-results-trophy {
+  display: block;
+  font-size: 3rem;
+  color: #cbd5e1;
+  margin-bottom: 1rem;
+}
+
+.cp-results-kicker {
+  color: #94a3b8;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  margin-bottom: 0.6rem;
+}
+
+.cp-results-tier {
+  color: #ffffff;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+
+.cp-results-team {
+  color: #e2e8f0;
+  font-size: 0.95rem;
+  margin-top: 0.85rem;
+}
+
+.cp-results-stage {
+  color: #94a3b8;
+  font-size: 0.8rem;
+  margin-top: 0.35rem;
+}
+
+/* Achievement Cards */
+
+.cp-results-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.cp-result-card {
+  padding: 1.5rem 0.75rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.cp-result-card > i {
+  color: #0284c7;
+  font-size: 1.35rem;
+  margin-bottom: 0.75rem;
+}
+
+.cp-result-number {
+  color: #0284c7;
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.cp-result-label {
+  color: #0f172a;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-top: 0.6rem;
+}
+
+.cp-result-detail {
+  color: #64748b;
+  font-size: 0.75rem;
+  margin-top: 0.3rem;
+}
+
+/* Dashboard Sections */
+
+.cp-results-section {
+  margin-top: 2rem;
+}
+
+.cp-results-section + .cp-results-section {
+  border-top: 1px solid #e2e8f0;
+  padding-top: 1.75rem;
+}
+
+.cp-results .cp-results-heading {
+  color: #0f172a;
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 0 0 1.25rem;
+}
+
+/* Round Performance */
+
+.cp-round-card {
+  padding: 1rem 1.15rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  margin-bottom: 1rem;
+}
+
+.cp-round-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.95rem;
+}
+
+.cp-round-score {
+  color: #0284c7;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.cp-round-meta {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.65rem;
+  color: #64748b;
+  font-size: 0.75rem;
+}
+
+.cp-round-meta strong {
+  color: #334155;
+}
+
+/* Detailed Score Breakdown */
+
+.cp-score-details {
+  margin-top: 1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.cp-score-details summary {
+  padding: 0.9rem 1rem;
+  background: #f8fafc;
+  color: #0284c7;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cp-score-details summary:hover {
+  background: #f0f9ff;
+}
+
+.cp-score-table-wrapper {
+  overflow-x: auto;
+  padding: 0.75rem;
+}
+
+.cp-results .cp-score-table {
+  width: 100%;
+  margin: 0;
+  font-size: 0.85rem;
+  border-collapse: collapse;
+}
+
+.cp-score-table th,
+.cp-score-table td {
+  padding: 0.75rem 0.5rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.cp-score-table th:not(:first-child),
+.cp-score-table td:not(:first-child) {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.cp-score-table tfoot {
+  background: #f0f9ff;
+  font-weight: 700;
+}
+
+/* Competition Tier Donut Chart */
+
+.cp-tier-chart {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.cp-tier-donut-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.cp-tier-donut {
+  display: block;
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+}
+
+.cp-donut-number {
+  font-size: 30px;
+  font-weight: 800;
+  fill: #0f172a;
+  font-variant-numeric: tabular-nums;
+}
+
+.cp-donut-label {
+  font-size: 11px;
+  fill: #64748b;
+}
+
+.cp-tier-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.cp-tier-legend-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.cp-tier-color {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.cp-tier-legend-label {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  font-size: 0.9rem;
+}
+
+.cp-tier-legend-label strong {
+  color: #0f172a;
+}
+
+.cp-tier-legend-label span {
+  color: #64748b;
+  font-size: 0.75rem;
+}
+
+.cp-tier-count {
+  color: #0f172a;
+  font-size: 1.15rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Methodology Notes */
+
+.cp-results .cp-results-note {
+  color: #64748b;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  margin-top: 1rem;
+}
+
+.cp-results button:focus-visible,
+.cp-results summary:focus-visible {
+  outline: 2px solid #0284c7;
+  outline-offset: 3px;
+}
+
+/* Mobile Layout */
+
+@media screen and (max-width: 768px) {
+
+  .cp-results {
+    padding: 1rem;
+  }
+
+  .cp-results-banner {
+    padding: 2rem 0.75rem;
+  }
+
+  .cp-results-grid {
+    gap: 0.6rem;
+  }
+
+  .cp-result-card {
+    padding: 1.1rem 0.4rem;
+  }
+
+  .cp-result-label {
+    font-size: 0.8rem;
+  }
+
+  .cp-result-detail {
+    font-size: 0.7rem;
+  }
+
+  .cp-round-card {
+    padding: 0.85rem;
+  }
+
+  .cp-round-header {
+    font-size: 0.85rem;
+  }
+
+  .cp-round-meta {
+    font-size: 0.7rem;
+  }
+
+  .cp-tier-chart {
+    gap: 0.75rem;
+  }
+
+  .cp-tier-legend-row {
+    gap: 0.4rem;
+  }
+
+  .cp-tier-legend-label {
+    font-size: 0.8rem;
+  }
+
+  .cp-tier-count {
+    font-size: 1rem;
+  }
+
+  .cp-tier-color {
+    width: 10px;
+    height: 10px;
+  }
+
+  .cp-score-table {
+    font-size: 0.75rem;
+  }
+
+}
