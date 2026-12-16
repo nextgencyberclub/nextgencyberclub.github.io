@@ -63,7 +63,7 @@ cybersecurity skills throughout the competition rounds.
 
 ## Results & Achievements
 
-### Competition Round 1 & Competition Round 2
+#### Competition Round 1 & Competition Round 2
 
 NextGen Cyber Club delivered a strong performance in the
 first two rounds of CyberPatriot 19, qualifying for the
