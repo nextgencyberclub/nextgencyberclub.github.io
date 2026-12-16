@@ -53,14 +53,6 @@ Team members develop experience in:
 - Vulnerability assessment and remediation
 - Teamwork and problem-solving
 
-## Competition Journey
-
-The CyberPatriot 19 season is currently in progress.
-
-Our members continue to train, compete, and build their
-cybersecurity skills throughout the competition rounds.
-
-
 ## Results & Achievements
 
 #### Competition Round 1 & Competition Round 2
@@ -89,10 +81,6 @@ the Open Division and third place in California.
 These achievements reflect our members' dedication
 to cybersecurity education, technical excellence,
 teamwork, and continuous improvement.
-
-Our competition journey continues as we prepare for
-the subsequent rounds of CyberPatriot 19.
-
 
 ## Looking Ahead
 
