@@ -1,0 +1,550 @@
+{% assign results = site.data.cyberpatriot[include.season] %}
+
+{% if results %}
+
+{% assign overall = results.overall %}
+
+{% assign score_pct = overall.score
+   | times: 100.0
+   | divided_by: overall.max_score
+   | round: 2 %}
+
+{% assign national_pct = overall.national_rank
+   | times: 100.0
+   | divided_by: overall.national_total
+   | round: 1 %}
+
+{% assign california_pct = overall.california_rank
+   | times: 100.0
+   | divided_by: overall.california_total
+   | round: 1 %}
+
+<div class="cp-results">
+
+  <!-- Qualification Banner -->
+
+  <div class="cp-results-banner">
+
+    <i class="fas fa-trophy cp-results-trophy"
+       aria-hidden="true"></i>
+
+    <div class="cp-results-kicker">
+      CYBERPATRIOT · {{ results.season }}
+    </div>
+
+    <div class="cp-results-tier">
+      {{ results.team.tier }} Qualification
+    </div>
+
+    <div class="cp-results-team">
+      {{ results.team.name }} · Team {{ results.team.id }}
+    </div>
+
+    <div class="cp-results-stage">
+      {{ results.team.division }} · {{ results.stage }}
+    </div>
+
+  </div>
+
+  <!-- Achievement Statistics -->
+
+  <div class="cp-results-grid">
+
+    <div class="cp-result-card">
+
+      <i class="fas fa-globe-americas"
+         aria-hidden="true"></i>
+
+      <div class="cp-result-number">
+        #{{ overall.national_rank }}
+      </div>
+
+      <div class="cp-result-label">
+        National Ranking
+      </div>
+
+      <div class="cp-result-detail">
+        Top {{ national_pct }}%
+      </div>
+
+      <div class="cp-result-detail">
+        Among {{ overall.national_total }} tiered teams
+      </div>
+
+    </div>
+
+    <div class="cp-result-card">
+
+      <i class="fas fa-map-marker-alt"
+         aria-hidden="true"></i>
+
+      <div class="cp-result-number">
+        #{{ overall.california_rank }}
+      </div>
+
+      <div class="cp-result-label">
+        California Ranking
+      </div>
+
+      <div class="cp-result-detail">
+        Top {{ california_pct }}%
+      </div>
+
+      <div class="cp-result-detail">
+        Among {{ overall.california_total }} tiered teams
+      </div>
+
+    </div>
+
+    <div class="cp-result-card">
+
+      <i class="fas fa-bullseye"
+         aria-hidden="true"></i>
+
+      <div class="cp-result-number">
+        {{ overall.score }}
+      </div>
+
+      <div class="cp-result-label">
+        Combined Score
+      </div>
+
+      <div class="cp-result-detail">
+        Out of {{ overall.max_score }} points
+      </div>
+
+    </div>
+
+    <div class="cp-result-card">
+
+      <i class="fas fa-chart-line"
+         aria-hidden="true"></i>
+
+      <div class="cp-result-number">
+        {{ score_pct }}%
+      </div>
+
+      <div class="cp-result-label">
+        Score Percentage
+      </div>
+
+      <div class="cp-result-detail">
+        {{ results.stage }}
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Round Performance -->
+
+  <div class="cp-results-section">
+
+    <h3 class="cp-results-heading">
+      Round Performance
+    </h3>
+
+    {% for round in results.rounds %}
+
+      {% assign percentage = round.score
+         | times: 100.0
+         | divided_by: round.max_score
+         | round: 2 %}
+
+      <div class="cp-round-card">
+
+        <div class="cp-round-header">
+
+          <strong>{{ round.name }}</strong>
+
+          <span class="cp-round-score">
+            {{ round.score }} / {{ round.max_score }}
+          </span>
+
+        </div>
+
+        <div class="cp-bar-track"
+             aria-hidden="true">
+
+          <div class="cp-bar-fill"
+               style="width: {{ percentage }}%;
+                      background: #0284c7;">
+          </div>
+
+        </div>
+
+        <div class="cp-round-meta">
+
+          <span>
+            National: <strong>{{ round.national_rank }}</strong>
+          </span>
+
+          <span>
+            California: <strong>{{ round.california_rank }}</strong>
+          </span>
+
+          <span>{{ percentage }}%</span>
+
+        </div>
+
+      </div>
+
+    {% endfor %}
+
+    <!-- Detailed Score Breakdown -->
+
+    <details class="cp-score-details">
+
+      <summary>
+        View detailed score breakdown
+      </summary>
+
+      <div class="cp-score-table-wrapper">
+
+        <table class="cp-score-table">
+
+          <thead>
+            <tr>
+              <th>Scoring Component</th>
+              <th>Score</th>
+              <th>Maximum</th>
+              <th>Percentage</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            {% for component in results.components %}
+
+              {% assign component_pct = component.score
+                 | times: 100.0
+                 | divided_by: component.max_score
+                 | round: 2 %}
+
+              <tr>
+                <td>{{ component.name }}</td>
+                <td>{{ component.score }}</td>
+                <td>{{ component.max_score }}</td>
+                <td>{{ component_pct }}%</td>
+              </tr>
+
+            {% endfor %}
+
+          </tbody>
+
+          <tfoot>
+            <tr>
+              <td>Total</td>
+              <td>{{ overall.score }}</td>
+              <td>{{ overall.max_score }}</td>
+              <td>{{ score_pct }}%</td>
+            </tr>
+          </tfoot>
+
+        </table>
+
+      </div>
+
+    </details>
+
+  </div>
+
+  <!-- Open Division Participation -->
+
+  <div class="cp-results-section">
+
+    <h3 class="cp-results-heading">
+      Open Division Participation
+    </h3>
+
+    {% assign participation_keys =
+       "registered,round1,round2,both_rounds,tiered"
+       | split: "," %}
+
+    {% assign participation_labels =
+       "Registered Teams,Scored in Round 1,Scored in Round 2,Scored in Both Rounds,Assigned a Tier"
+       | split: "," %}
+
+    {% for key in participation_keys %}
+
+      {% assign count = results.participation[key] %}
+
+      {% assign percentage = count
+         | times: 100.0
+         | divided_by: results.participation.registered
+         | round: 1 %}
+
+      <div class="cp-division-row">
+
+        <div class="cp-division-label">
+
+          <span>
+            {{ participation_labels[forloop.index0] }}
+          </span>
+
+          <strong>
+            {{ count }}
+
+            <span class="cp-percentage">
+              ({{ percentage }}%)
+            </span>
+          </strong>
+
+        </div>
+
+        <div class="cp-bar-track"
+             aria-hidden="true">
+
+          <div class="cp-bar-fill"
+               style="width: {{ percentage }}%;
+                      background: #0284c7;">
+          </div>
+
+        </div>
+
+      </div>
+
+    {% endfor %}
+
+    <p class="cp-results-note">
+      Round participation is measured by the number
+      of teams recording positive scores.
+      Percentages are relative to initial Open Division
+      registrations.
+    </p>
+
+  </div>
+
+  <!-- Competition Tier Distribution -->
+
+  <div class="cp-results-section">
+
+    <h3 class="cp-results-heading">
+      Competition Tier Distribution
+    </h3>
+
+    <div class="cp-stats-tabs"
+         role="group"
+         aria-label="Select ranking region">
+
+      <button type="button"
+              class="cp-stats-tab cp-tier-tab is-active"
+              data-scope="national"
+              aria-pressed="true">
+        National
+      </button>
+
+      <button type="button"
+              class="cp-stats-tab cp-tier-tab"
+              data-scope="california"
+              aria-pressed="false">
+        California
+      </button>
+
+    </div>
+
+    {% assign scopes = "national,california"
+       | split: "," %}
+
+    {% for scope in scopes %}
+
+      {% assign tier_data = results.tiers[scope] %}
+
+      {% assign platinum_pct = tier_data.ngcc_rank
+         | times: 100.0
+         | divided_by: tier_data.platinum_total
+         | round: 1 %}
+
+      <div class="cp-tier-panel"
+           data-tier-panel="{{ scope }}"
+           {% if scope == "california" %}hidden{% endif %}>
+
+        <div class="cp-tier-chart">
+
+          <!-- Donut Chart -->
+
+          <div class="cp-tier-donut-wrapper">
+
+            <svg class="cp-tier-donut"
+                 viewBox="0 0 200 200"
+                 role="img"
+                 aria-label="{{ tier_data.label }} competition tier distribution">
+
+              {% assign offset = 0 %}
+
+              {% for tier in tier_data.breakdown %}
+
+                {% assign arc = tier.teams
+                   | times: 483.805
+                   | divided_by: tier_data.total %}
+
+                {% assign remainder = 483.805
+                   | minus: arc %}
+
+                <circle
+                  cx="100"
+                  cy="100"
+                  r="77"
+                  fill="none"
+                  stroke="{{ tier.color }}"
+                  stroke-width="28"
+                  stroke-dasharray="{{ arc }} {{ remainder }}"
+                  stroke-dashoffset="-{{ offset }}"
+                  transform="rotate(-90 100 100)">
+                </circle>
+
+                {% assign offset = offset | plus: arc %}
+
+              {% endfor %}
+
+              <text x="100"
+                    y="98"
+                    text-anchor="middle"
+                    class="cp-donut-number">
+                {{ tier_data.total }}
+              </text>
+
+              <text x="100"
+                    y="118"
+                    text-anchor="middle"
+                    class="cp-donut-label">
+                Tiered Teams
+              </text>
+
+            </svg>
+
+          </div>
+
+          <!-- Tier Legend -->
+
+          <div class="cp-tier-legend">
+
+            {% for tier in tier_data.breakdown %}
+
+              {% assign percentage = tier.teams
+                 | times: 100.0
+                 | divided_by: tier_data.total
+                 | round: 1 %}
+
+              <div class="cp-tier-legend-row">
+
+                <span class="cp-tier-color"
+                      style="background: {{ tier.color }};">
+                </span>
+
+                <div class="cp-tier-legend-label">
+
+                  <strong>{{ tier.name }}</strong>
+
+                  <span>{{ percentage }}%</span>
+
+                </div>
+
+                <strong class="cp-tier-count">
+                  {{ tier.teams }}
+                </strong>
+
+              </div>
+
+            {% endfor %}
+
+          </div>
+
+        </div>
+
+        <!-- NGCC Platinum Standing -->
+
+        <div class="cp-stats-insight">
+
+          <i class="fas fa-trophy"
+             aria-hidden="true"></i>
+
+          NGCC ranks
+          <strong>#{{ tier_data.ngcc_rank }}</strong>
+          among
+          <strong>{{ tier_data.platinum_total }}</strong>
+          Platinum teams
+          {% if scope == "national" %}
+            across the Open Division
+          {% else %}
+            in California
+          {% endif %},
+          placing in the
+          <strong>top {{ platinum_pct }}%</strong>
+          of Platinum teams.
+
+        </div>
+
+      </div>
+
+    {% endfor %}
+
+  </div>
+
+  <!-- Source and Methodology -->
+
+  <div class="cp-stats-source">
+
+    Source: {{ results.source }} · {{ results.updated }}.
+
+    Rankings are calculated from published scores,
+    with tied scores assigned equal ranks.
+    National standings include all Open Division
+    teams in the published results.
+
+  </div>
+
+</div>
+
+<script>
+(function () {
+
+  document.querySelectorAll('.cp-results')
+    .forEach(function (dashboard) {
+
+      if (dashboard.dataset.initialized) return;
+
+      dashboard.dataset.initialized = 'true';
+
+      const tabs =
+        dashboard.querySelectorAll('.cp-tier-tab');
+
+      const panels =
+        dashboard.querySelectorAll('[data-tier-panel]');
+
+      tabs.forEach(function (tab) {
+
+        tab.addEventListener('click', function () {
+
+          const scope = tab.dataset.scope;
+
+          tabs.forEach(function (item) {
+
+            const active = item.dataset.scope === scope;
+
+            item.classList.toggle('is-active', active);
+
+            item.setAttribute(
+              'aria-pressed',
+              String(active)
+            );
+
+          });
+
+          panels.forEach(function (panel) {
+
+            panel.hidden =
+              panel.dataset.tierPanel !== scope;
+
+          });
+
+        });
+
+      });
+
+    });
+
+})();
+</script>
+
+{% endif %}
