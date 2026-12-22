@@ -104,6 +104,8 @@ NGCC is among just 161 Platinum Tier semifinalists,
 a group representing approximately 6.5% of the
 original Open Division registrations.
 
+{% include cyberpatriot-advancement.html season="cp19-state" %}
+
 The team now looks forward to competing in the
 Semifinal Round, scheduled for January 21–23, 2027.
 
