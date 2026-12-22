@@ -55,7 +55,7 @@ Team members develop experience in:
 
 ## Results & Achievements
 
-#### Competition Round 1 & Competition Round 2
+### Competition Round 1 & Competition Round 2
 
 NextGen Cyber Club delivered a strong performance in the
 first two rounds of CyberPatriot 19, qualifying for the
@@ -81,6 +81,37 @@ the Open Division and third place in California.
 These achievements reflect our members' dedication
 to cybersecurity education, technical excellence,
 teamwork, and continuous improvement.
+
+
+### State Round
+
+#### Advancement to Semifinals
+
+NextGen Cyber Club is proud to announce that Team
+19-0479 has officially advanced to the Semifinal Round
+of CyberPatriot 19 in the Platinum Tier of the Open
+Division.
+
+Following the State Round held December 10–13, 2026,
+NGCC earned a total score of 360 out of 400 points,
+including a perfect score on the Cisco Networking Quiz.
+
+Of the 2,484 teams originally registered in the Open
+Division, only 480 advanced to the Semifinals across
+all three competition tiers.
+
+NGCC is among just 161 Platinum Tier semifinalists,
+a group representing approximately 6.5% of the
+original Open Division registrations.
+
+The team now looks forward to competing in the
+Semifinal Round, scheduled for January 21–23, 2027.
+
+This achievement reflects our members' dedication,
+technical skills, teamwork, and commitment to
+continuous improvement in cybersecurity.
+
+*Source: CyberPatriot 19 State Round Final Scores.*
 
 ## Looking Ahead
 
