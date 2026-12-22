@@ -2683,33 +2683,37 @@ a.has-text-link:hover {
    CyberPatriot Advancement Table
    ========================================= */
 
-.cp-advancement-table {
+.cp-results .cp-score-table.cp-advancement-table {
   width: 100%;
   table-layout: fixed;
 }
 
-.cp-advancement-table th,
-.cp-advancement-table td {
+/* Center headers and values */
+.cp-results .cp-score-table.cp-advancement-table th,
+.cp-results .cp-score-table.cp-advancement-table td {
   text-align: center;
   vertical-align: middle;
   padding: 12px 8px;
+  white-space: nowrap;
 }
 
-/* Left-align the tier column */
-.cp-advancement-table th:first-child,
-.cp-advancement-table td:first-child {
+/* Left-align the first column */
+.cp-results .cp-score-table.cp-advancement-table th:first-child,
+.cp-results .cp-score-table.cp-advancement-table td:first-child {
   text-align: left;
   width: 18%;
 }
 
-/* Consistent numerical spacing */
-.cp-advancement-table td:not(:first-child) {
+/* Explicitly override previous numerical alignment */
+.cp-results .cp-score-table.cp-advancement-table th:not(:first-child),
+.cp-results .cp-score-table.cp-advancement-table td:not(:first-child) {
+  text-align: center;
   font-variant-numeric: tabular-nums;
 }
 
 /* Mobile compatibility */
 @media (max-width: 767px) {
-  .cp-advancement-table {
+  .cp-results .cp-score-table.cp-advancement-table {
     min-width: 600px;
   }
 }
