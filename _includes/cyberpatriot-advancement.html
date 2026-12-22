@@ -1,0 +1,250 @@
+{% assign advancement = site.data.cyberpatriot[include.season] %}
+
+{% if advancement %}
+
+<div class="cp-results">
+
+  <!-- Achievement Banner -->
+  <div class="cp-results-banner">
+
+    <i class="fas fa-trophy cp-results-trophy"
+       aria-hidden="true"></i>
+
+    <div class="cp-results-kicker">
+      CYBERPATRIOT · {{ advancement.season }}
+    </div>
+
+    <div class="cp-results-tier">
+      {{ advancement.achievement }}
+    </div>
+
+    <div class="cp-results-team">
+      {{ advancement.team.name }}
+      &middot; Team {{ advancement.team.id }}
+    </div>
+
+    <div class="cp-results-stage">
+      {{ advancement.team.division }}
+      &middot; {{ advancement.team.tier }} Tier
+    </div>
+
+  </div>
+
+  <!-- Achievement Statistics -->
+  <div class="cp-results-grid">
+
+    {% for metric in advancement.metrics %}
+
+      <div class="cp-result-card">
+
+        <i class="{{ metric.icon }}"
+           aria-hidden="true"></i>
+
+        <div class="cp-result-number">
+          {{ metric.value }}
+        </div>
+
+        <div class="cp-result-label">
+          {{ metric.label }}
+        </div>
+
+        <div class="cp-result-detail">
+          {{ metric.detail }}
+        </div>
+
+      </div>
+
+    {% endfor %}
+
+  </div>
+
+  <!-- Score Breakdown -->
+  <div class="cp-results-section">
+
+    <h4 class="cp-results-heading">
+      {{ advancement.stage }} Performance
+    </h4>
+
+    {% for component in advancement.components %}
+
+      {% assign percentage = component.score
+        | times: 100.0
+        | divided_by: component.max_score
+        | round: 1 %}
+
+      <div class="cp-round-card">
+
+        <div class="cp-round-header">
+
+          <strong>{{ component.name }}</strong>
+
+          <span class="cp-round-score">
+            {{ component.score }}
+            / {{ component.max_score }}
+          </span>
+
+        </div>
+
+        <div class="cp-bar-track" aria-hidden="true">
+
+          <div class="cp-bar-fill"
+               style="width: {{ percentage }}%;
+                      background: #0284C7;">
+          </div>
+
+        </div>
+
+        <div class="cp-round-meta">
+          <span>Score Percentage</span>
+          <span>{{ percentage }}%</span>
+        </div>
+
+      </div>
+
+    {% endfor %}
+
+  </div>
+
+  <!-- Competition Progression -->
+  <div class="cp-results-section">
+
+    <h4 class="cp-results-heading">
+      Open Division Competition Progression
+    </h4>
+
+    {% for item in advancement.progression %}
+
+      {% assign percentage = item.teams
+        | times: 100.0
+        | divided_by: advancement.registered
+        | round: 1 %}
+
+      <div class="cp-division-row">
+
+        <div class="cp-division-label">
+
+          <span>{{ item.name }}</span>
+
+          <strong>
+            {{ item.teams }}
+
+            <span class="cp-percentage">
+              ({{ percentage }}%)
+            </span>
+
+          </strong>
+
+        </div>
+
+        <div class="cp-bar-track" aria-hidden="true">
+
+          <div class="cp-bar-fill"
+               style="width: {{ percentage }}%;
+                      background: {{ item.color }};">
+          </div>
+
+        </div>
+
+      </div>
+
+    {% endfor %}
+
+    <p class="cp-results-note">
+      Percentages are relative to the original Open
+      Division registrations. State Round results
+      include teams with zero scores and withdrawals.
+    </p>
+
+  </div>
+
+  <!-- Advancement by Tier -->
+  <div class="cp-results-section">
+
+    <h4 class="cp-results-heading">
+      Semifinal Advancement by Tier
+    </h4>
+
+    <div class="cp-score-table-wrapper">
+
+      <table class="cp-score-table">
+
+        <thead>
+          <tr>
+            <th>Tier</th>
+            <th>State Round</th>
+            <th>Direct</th>
+            <th>Wildcard</th>
+            <th>Advanced</th>
+            <th>Rate</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          {% for tier in advancement.tiers %}
+
+            {% assign rate = tier.advanced
+              | times: 100.0
+              | divided_by: tier.teams
+              | round: 1 %}
+
+            <tr>
+              <td><strong>{{ tier.name }}</strong></td>
+              <td>{{ tier.teams }}</td>
+              <td>{{ tier.direct }}</td>
+              <td>{{ tier.wildcard }}</td>
+              <td>{{ tier.advanced }}</td>
+              <td>{{ rate }}%</td>
+            </tr>
+
+          {% endfor %}
+
+        </tbody>
+
+        {% assign total_rate = advancement.totals.advanced
+          | times: 100.0
+          | divided_by: advancement.totals.teams
+          | round: 1 %}
+
+        <tfoot>
+          <tr>
+            <td>Total</td>
+            <td>{{ advancement.totals.teams }}</td>
+            <td>{{ advancement.totals.direct }}</td>
+            <td>{{ advancement.totals.wildcard }}</td>
+            <td>{{ advancement.totals.advanced }}</td>
+            <td>{{ total_rate }}%</td>
+          </tr>
+        </tfoot>
+
+      </table>
+
+    </div>
+
+  </div>
+
+  <!-- Achievement Highlight -->
+  <div class="cp-stats-insight">
+
+    <i class="fas fa-trophy" aria-hidden="true"></i>
+
+    {{ advancement.insight }}
+
+  </div>
+
+  <!-- Sources -->
+  <div class="cp-stats-source">
+
+    Source: {{ advancement.source }}
+    &middot; {{ advancement.updated }}.
+
+    Rankings are calculated from State Round scores,
+    with tied scores assigned equal ranks.
+    Overall standings include all Open Division teams
+    in the published results.
+
+  </div>
+
+</div>
+
+{% endif %}
