@@ -1,0 +1,100 @@
+season: "2026–2027"
+stage: "State Round"
+achievement: "Advanced to Semifinals"
+
+team:
+  name: "NextGen Cyber Club"
+  id: "19-0479"
+  division: "Open Division"
+  tier: "Platinum"
+
+metrics:
+  - value: "360"
+    label: "State Round Score"
+    detail: "90% of 400 possible points"
+    icon: "fas fa-bullseye"
+
+  - value: "#97"
+    label: "Overall Open Division Ranking"
+    detail: "Among 1,713 listed teams (tied)"
+    icon: "fas fa-globe-americas"
+
+  - value: "#93"
+    label: "Platinum Ranking"
+    detail: "Among 552 Platinum teams (tied)"
+    icon: "fas fa-medal"
+
+  - value: "#19"
+    label: "California Platinum Ranking"
+    detail: "Among 118 Platinum teams (tied)"
+    icon: "fas fa-map-marker-alt"
+
+components:
+  - name: "Cybersecurity Images"
+    score: 263
+    max_score: 300
+
+  - name: "Cisco Networking"
+    score: 97
+    max_score: 100
+
+  - name: "Total Score"
+    score: 360
+    max_score: 400
+
+registered: 2484
+
+progression:
+  - name: "Registered Teams"
+    teams: 2484
+    color: "#0284C7"
+
+  - name: "Assigned a Tier after Round 2"
+    teams: 1831
+    color: "#0284C7"
+
+  - name: "Listed in State Round Results"
+    teams: 1713
+    color: "#0284C7"
+
+  - name: "Advanced to Semifinals"
+    teams: 480
+    color: "#16A34A"
+
+  - name: "Platinum Semifinalists"
+    teams: 161
+    color: "#64748B"
+
+tiers:
+  - name: "Platinum"
+    teams: 552
+    direct: 142
+    wildcard: 19
+    advanced: 161
+
+  - name: "Gold"
+    teams: 710
+    direct: 179
+    wildcard: 11
+    advanced: 190
+
+  - name: "Silver"
+    teams: 451
+    direct: 113
+    wildcard: 16
+    advanced: 129
+
+totals:
+  teams: 1713
+  direct: 434
+  wildcard: 46
+  advanced: 480
+
+insight: >-
+  NGCC is among 161 Platinum Tier semifinalists,
+  representing approximately 6.5% of the original
+  2,484 Open Division registrations.
+
+source: "CyberPatriot 19 State Round Final Scores and Registration List"
+
+updated: "December 22, 2026"
